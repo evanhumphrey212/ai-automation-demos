@@ -1,0 +1,218 @@
+{
+  "name": "Demo Co: one-time setup",
+  "nodes": [
+    {
+      "id": "1e0e7fea-b3c1-456a-a137-0ae712bb4985",
+      "name": "Run Setup",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        100,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "22572476-d1f6-430c-8e41-bbbda4dcaf08",
+      "name": "Create Demo Co CRM",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        300,
+        300
+      ],
+      "parameters": {
+        "resource": "spreadsheet",
+        "operation": "create",
+        "authentication": "oAuth2",
+        "title": "Demo Co CRM (fictional demo data)",
+        "sheetsUi": {
+          "sheetValues": [
+            {
+              "title": "Leads"
+            },
+            {
+              "title": "Review"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "name": "Demo Co Sheets"
+        }
+      }
+    },
+    {
+      "id": "8f9a5ca1-8f0e-4807-b728-63a8bb821d64",
+      "name": "Write CRM Headers",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        500,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/{{ $('Create Demo Co CRM').item.json.spreadsheetId }}/values:batchUpdate",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "{\"valueInputOption\": \"RAW\", \"data\": [{\"range\": \"Leads!A1\", \"values\": [[\"receivedAt\", \"runTag\", \"email\", \"name\", \"company\", \"label\", \"score\", \"confidence\", \"need\", \"budgetUsd\", \"timeline\", \"reviewReasons\", \"draftSubject\", \"draftBody\", \"message\", \"costUsd\"]]}, {\"range\": \"Review!A1\", \"values\": [[\"receivedAt\", \"runTag\", \"email\", \"name\", \"company\", \"label\", \"score\", \"confidence\", \"need\", \"budgetUsd\", \"timeline\", \"reviewReasons\", \"draftSubject\", \"draftBody\", \"message\", \"costUsd\"]]}]}"
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "name": "Demo Co Sheets"
+        }
+      }
+    },
+    {
+      "id": "bc120991-54ed-48b2-aac7-23be0b44157f",
+      "name": "Create Demo Co Inbox Log",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        700,
+        300
+      ],
+      "parameters": {
+        "resource": "spreadsheet",
+        "operation": "create",
+        "authentication": "oAuth2",
+        "title": "Demo Co Inbox Log (fictional demo data)",
+        "sheetsUi": {
+          "sheetValues": [
+            {
+              "title": "Filed"
+            },
+            {
+              "title": "Review"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "name": "Demo Co Sheets"
+        }
+      }
+    },
+    {
+      "id": "a2ac5c11-ef14-4c4e-9a64-c15b139af8fa",
+      "name": "Write Inbox Headers",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        900,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/{{ $('Create Demo Co Inbox Log').item.json.spreadsheetId }}/values:batchUpdate",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "{\"valueInputOption\": \"RAW\", \"data\": [{\"range\": \"Filed!A1\", \"values\": [[\"receivedAt\", \"runTag\", \"dedupeKey\", \"from\", \"subject\", \"type\", \"confidence\", \"vendor\", \"amount\", \"currency\", \"dueDate\", \"invoiceNumber\", \"mathCheck\", \"reviewReasons\", \"summary\", \"replyDraft\", \"driveFileUrl\", \"costUsd\"]]}, {\"range\": \"Review!A1\", \"values\": [[\"receivedAt\", \"runTag\", \"dedupeKey\", \"from\", \"subject\", \"type\", \"confidence\", \"vendor\", \"amount\", \"currency\", \"dueDate\", \"invoiceNumber\", \"mathCheck\", \"reviewReasons\", \"summary\", \"replyDraft\", \"driveFileUrl\", \"costUsd\"]]}]}"
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "name": "Demo Co Sheets"
+        }
+      }
+    },
+    {
+      "id": "68bb267e-94a9-45cf-be4d-b871ce715159",
+      "name": "Create Inbox Files Folder",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1100,
+        300
+      ],
+      "parameters": {
+        "resource": "folder",
+        "operation": "create",
+        "name": "Demo Co inbox files (fictional)",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "root",
+          "cachedResultName": "/ (Root folder)"
+        }
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "name": "Demo Co Drive"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Run Setup": {
+      "main": [
+        [
+          {
+            "node": "Create Demo Co CRM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Demo Co CRM": {
+      "main": [
+        [
+          {
+            "node": "Write CRM Headers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write CRM Headers": {
+      "main": [
+        [
+          {
+            "node": "Create Demo Co Inbox Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Demo Co Inbox Log": {
+      "main": [
+        [
+          {
+            "node": "Write Inbox Headers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write Inbox Headers": {
+      "main": [
+        [
+          {
+            "node": "Create Inbox Files Folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {},
+  "pinData": {}
+}

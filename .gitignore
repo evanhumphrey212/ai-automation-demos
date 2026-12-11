@@ -5,3 +5,5 @@ node_modules/
 .next/
 .env*
 !.env.example
+n8n/build/ids.local.json
+n8n/build/out/

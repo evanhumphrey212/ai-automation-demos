@@ -1,11 +1,15 @@
 const { parseWorkflowCode } = require("@n8n/workflow-sdk");
 const fs = require("fs");
 // Usage: node scripts/export-n8n.cjs <sdk.js> <out.json> [<sdk.js> <out.json> ...]
-const PLACEHOLDERS = {
-  "YOUR_CRM_SPREADSHEET_ID": "YOUR_CRM_SPREADSHEET_ID",
-  "YOUR_INBOX_LOG_SPREADSHEET_ID": "YOUR_INBOX_LOG_SPREADSHEET_ID",
-  "YOUR_DRIVE_FOLDER_ID": "YOUR_DRIVE_FOLDER_ID",
-};
+const path = require("path");
+// Your real sheet and folder ids (from the git-ignored ids.local.json) become YOUR_* placeholders.
+const localIds = path.join(__dirname, "..", "n8n", "build", "ids.local.json");
+const example = require("../n8n/build/ids.example.json");
+const PLACEHOLDERS = {};
+if (fs.existsSync(localIds)) {
+  const local = JSON.parse(fs.readFileSync(localIds, "utf8"));
+  for (const k of Object.keys(example.sheets)) PLACEHOLDERS[local.sheets[k]] = example.sheets[k];
+}
 for (const [src, out] of process.argv.slice(2).reduce((a, x, i, arr) => (i % 2 ? a : [...a, [x, arr[i + 1]]]), [])) {
   const code = fs.readFileSync(src, "utf8").replace(/^\s*import[^;]*;/m, "");
   const wf = parseWorkflowCode(code);

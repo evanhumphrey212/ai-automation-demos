@@ -1,0 +1,25 @@
+{
+  "creds": {
+    "sheets": {
+      "id": "YOUR_SHEETS_CREDENTIAL_ID",
+      "name": "Demo Co Sheets"
+    },
+    "gmail": {
+      "id": "YOUR_GMAIL_CREDENTIAL_ID",
+      "name": "Demo Co Gmail"
+    },
+    "drive": {
+      "id": "YOUR_DRIVE_CREDENTIAL_ID",
+      "name": "Demo Co Drive"
+    },
+    "gateway": {
+      "id": "YOUR_AI_GATEWAY_CREDENTIAL_ID",
+      "name": "AI Gateway"
+    }
+  },
+  "sheets": {
+    "crmId": "YOUR_CRM_SPREADSHEET_ID",
+    "inboxId": "YOUR_INBOX_LOG_SPREADSHEET_ID",
+    "driveFolderId": "YOUR_DRIVE_FOLDER_ID"
+  }
+}

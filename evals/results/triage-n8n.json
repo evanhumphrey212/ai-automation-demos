@@ -1,0 +1,1418 @@
+{
+  "demo": "triage",
+  "target": "n8n",
+  "model": "anthropic/claude-haiku-5.5",
+  "ranAt": "2026-12-11T02:48:59.130Z",
+  "scores": {
+    "n": 40,
+    "typeAcc": 1,
+    "fieldExact": 1,
+    "mathCatch": 1,
+    "reviewRecall": 1,
+    "reviewRate": 0.075,
+    "failures": 0,
+    "avgMs": 2243.25,
+    "avgCostUsd": 0.0003078950000000001,
+    "confusion": {
+      "invoice": {
+        "invoice": 9
+      },
+      "receipt": {
+        "receipt": 6
+      },
+      "quote_request": {
+        "quote_request": 7
+      },
+      "support_request": {
+        "support_request": 9
+      },
+      "spam": {
+        "spam": 6
+      },
+      "other": {
+        "other": 3
+      }
+    }
+  },
+  "outputs": [
+    {
+      "id": "tri-01",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "invoice",
+        "confidence": 0.96,
+        "fields": {
+          "vendor": "Peak Supply Co (fictional)",
+          "amount": 325.08,
+          "currency": "USD",
+          "dueDate": "2026-12-31",
+          "invoiceNumber": "PS-2041",
+          "subtotal": 301,
+          "tax": 24.08,
+          "lineItemsTotal": 301
+        },
+        "summary": "Invoice PS-2041 from Peak Supply Co (fictional) to Demo Co for $325.08, due 2026-12-31.",
+        "replyDraft": null
+      },
+      "mathCheck": {
+        "ok": true,
+        "detail": "Numbers add up"
+      },
+      "duplicate": false,
+      "meta": {
+        "ms": 2392,
+        "inputTokens": 1908,
+        "outputTokens": 316,
+        "costUsd": 0.0003488,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-02",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "invoice",
+        "confidence": 0.97,
+        "fields": {
+          "vendor": "Bluewire IT Services (fictional)",
+          "amount": 890,
+          "currency": "USD",
+          "dueDate": "2027-01-02",
+          "invoiceNumber": "BW-1187",
+          "subtotal": 890,
+          "tax": 0,
+          "lineItemsTotal": 890
+        },
+        "summary": "Invoice BW-1187 from Bluewire IT Services (fictional) for $890.00 due 2027-01-02, covering managed IT and laptop setup.",
+        "replyDraft": null
+      },
+      "mathCheck": {
+        "ok": true,
+        "detail": "Numbers add up"
+      },
+      "duplicate": false,
+      "meta": {
+        "ms": 2323,
+        "inputTokens": 1896,
+        "outputTokens": 186,
+        "costUsd": 0.0002826,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-03",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "invoice",
+        "confidence": 0.97,
+        "fields": {
+          "vendor": "Greenline Lawn Care (fictional)",
+          "amount": 492.2,
+          "currency": "USD",
+          "dueDate": "2026-12-28",
+          "invoiceNumber": "GL-0093",
+          "subtotal": 460,
+          "tax": 32.2,
+          "lineItemsTotal": 460
+        },
+        "summary": "Invoice GL-0093 from Greenline Lawn Care for $492.20, due 2026-12-28, covering monthly grounds service and leaf removal.",
+        "replyDraft": null
+      },
+      "mathCheck": {
+        "ok": true,
+        "detail": "Numbers add up"
+      },
+      "duplicate": false,
+      "meta": {
+        "ms": 2322,
+        "inputTokens": 1895,
+        "outputTokens": 182,
+        "costUsd": 0.0002805,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-04",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "invoice",
+        "confidence": 0.97,
+        "fields": {
+          "vendor": "Harbor Print Shop",
+          "amount": 282.48,
+          "currency": "USD",
+          "dueDate": "2026-12-20",
+          "invoiceNumber": "HP-5530",
+          "subtotal": 264,
+          "tax": 18.48,
+          "lineItemsTotal": 264
+        },
+        "summary": "Invoice HP-5530 from Harbor Print Shop for $282.48, due 2026-12-20, for business cards, flyers and a rush fee.",
+        "replyDraft": null
+      },
+      "mathCheck": {
+        "ok": true,
+        "detail": "Numbers add up"
+      },
+      "duplicate": false,
+      "meta": {
+        "ms": 2189,
+        "inputTokens": 1904,
+        "outputTokens": 309,
+        "costUsd": 0.0003449,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-05",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "invoice",
+        "confidence": 0.97,
+        "fields": {
+          "vendor": "Summit Office Rentals",
+          "amount": 1970,
+          "currency": "USD",
+          "dueDate": "2026-12-10",
+          "invoiceNumber": "SOR-2026-12",
+          "subtotal": 1970,
+          "tax": 0,
+          "lineItemsTotal": 1970
+        },
+        "summary": "Invoice SOR-2026-12 from Summit Office Rentals for $1,970.00 due 2026-12-10 for December office rent and parking.",
+        "replyDraft": null
+      },
+      "mathCheck": {
+        "ok": true,
+        "detail": "Numbers add up"
+      },
+      "duplicate": false,
+      "meta": {
+        "ms": 1721,
+        "inputTokens": 1905,
+        "outputTokens": 183,
+        "costUsd": 0.000282,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-06",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "invoice",
+        "confidence": 0.97,
+        "fields": {
+          "vendor": "Atlas Web Hosting (fictional)",
+          "amount": 317,
+          "currency": "USD",
+          "dueDate": "2026-12-16",
+          "invoiceNumber": "AWH-77812",
+          "subtotal": 317,
+          "tax": 0,
+          "lineItemsTotal": 317
+        },
+        "summary": "Invoice AWH-77812 from Atlas Web Hosting for $317.00 due 2026-12-16 for business hosting and domain renewal.",
+        "replyDraft": null
+      },
+      "mathCheck": {
+        "ok": true,
+        "detail": "Numbers add up"
+      },
+      "duplicate": false,
+      "meta": {
+        "ms": 1551,
+        "inputTokens": 1898,
+        "outputTokens": 184,
+        "costUsd": 0.0002818,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-07",
+      "status": "ok",
+      "route": "review",
+      "reviewReasons": [
+        "Numbers don't add up: Line items add up to $510.00 but the subtotal says $540.00"
+      ],
+      "result": {
+        "type": "invoice",
+        "confidence": 0.9,
+        "fields": {
+          "vendor": "Riverside Catering",
+          "amount": 575.7,
+          "currency": "USD",
+          "dueDate": "2026-12-18",
+          "invoiceNumber": "RC-3302",
+          "subtotal": 540,
+          "tax": 35.7,
+          "lineItemsTotal": 510
+        },
+        "summary": "Invoice RC-3302 from Riverside Catering to Demo Co for $575.70 due 2026-12-18; the printed line items total $510.00, which does not match the printed subtotal of $540.00.",
+        "replyDraft": null
+      },
+      "mathCheck": {
+        "ok": false,
+        "detail": "Line items add up to $510.00 but the subtotal says $540.00"
+      },
+      "duplicate": false,
+      "meta": {
+        "ms": 3017,
+        "inputTokens": 1897,
+        "outputTokens": 452,
+        "costUsd": 0.0004157,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-08",
+      "status": "ok",
+      "route": "review",
+      "reviewReasons": [
+        "Numbers don't add up: Subtotal plus tax is $489.53 but the total says $520.00"
+      ],
+      "result": {
+        "type": "invoice",
+        "confidence": 0.9,
+        "fields": {
+          "vendor": "Keystone Electrical",
+          "amount": 520,
+          "currency": "USD",
+          "dueDate": "2027-01-05",
+          "invoiceNumber": "KE-0451",
+          "subtotal": 457.5,
+          "tax": 32.03,
+          "lineItemsTotal": 457.5
+        },
+        "summary": "Keystone Electrical invoice KE-0451 for $520.00 USD, due 2027-01-05; the printed subtotal plus tax ($489.53) does not match the stated total, so the figures should be checked before payment.",
+        "replyDraft": null
+      },
+      "mathCheck": {
+        "ok": false,
+        "detail": "Subtotal plus tax is $489.53 but the total says $520.00"
+      },
+      "duplicate": false,
+      "meta": {
+        "ms": 3765,
+        "inputTokens": 1893,
+        "outputTokens": 452,
+        "costUsd": 0.0004153,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-09",
+      "status": "ok",
+      "route": "review",
+      "reviewReasons": [
+        "Numbers don't add up: Line items add up to $950.00 but the subtotal says $1050.00"
+      ],
+      "result": {
+        "type": "invoice",
+        "confidence": 0.97,
+        "fields": {
+          "vendor": "Northstar Staffing",
+          "amount": 1050,
+          "currency": "USD",
+          "dueDate": "2026-12-21",
+          "invoiceNumber": "NS-9910",
+          "subtotal": 1050,
+          "tax": 0,
+          "lineItemsTotal": 950
+        },
+        "summary": "Invoice NS-9910 from Northstar Staffing for $1,050.00 due 2026-12-21, with a temp receptionist charge and a placement fee.",
+        "replyDraft": null
+      },
+      "mathCheck": {
+        "ok": false,
+        "detail": "Line items add up to $950.00 but the subtotal says $1050.00"
+      },
+      "duplicate": false,
+      "meta": {
+        "ms": 1672,
+        "inputTokens": 1905,
+        "outputTokens": 182,
+        "costUsd": 0.0002815,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-10",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "receipt",
+        "confidence": 0.95,
+        "fields": {
+          "vendor": "Corner Office Depot",
+          "amount": 134.93,
+          "currency": "USD",
+          "dueDate": null,
+          "invoiceNumber": "R-88211",
+          "subtotal": 124.94,
+          "tax": 9.99,
+          "lineItemsTotal": 124.94
+        },
+        "summary": "A receipt from Corner Office Depot confirming Demo Co paid $134.93 by card for toner and copy paper (receipt R-88211).",
+        "replyDraft": null
+      },
+      "mathCheck": {
+        "ok": true,
+        "detail": "Numbers add up"
+      },
+      "duplicate": false,
+      "meta": {
+        "ms": 2145,
+        "inputTokens": 1880,
+        "outputTokens": 321,
+        "costUsd": 0.0003485,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-11",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "receipt",
+        "confidence": 0.97,
+        "fields": {
+          "vendor": "Metro Gas & Fuel",
+          "amount": 68.4,
+          "currency": "USD",
+          "dueDate": null,
+          "invoiceNumber": "MG-55103",
+          "subtotal": 68.4,
+          "tax": 0,
+          "lineItemsTotal": 68.4
+        },
+        "summary": "Receipt MG-55103 from Metro Gas & Fuel for $68.40 paid by card for van fuel.",
+        "replyDraft": null
+      },
+      "mathCheck": {
+        "ok": true,
+        "detail": "Numbers add up"
+      },
+      "duplicate": false,
+      "meta": {
+        "ms": 1533,
+        "inputTokens": 1877,
+        "outputTokens": 161,
+        "costUsd": 0.0002682,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-12",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "receipt",
+        "confidence": 0.97,
+        "fields": {
+          "vendor": "Cloudnote Software",
+          "amount": 75,
+          "currency": "USD",
+          "dueDate": null,
+          "invoiceNumber": "CN-2026-4471",
+          "subtotal": 75,
+          "tax": 0,
+          "lineItemsTotal": 75
+        },
+        "summary": "Cloudnote Software sent a receipt for a $75.00 monthly Team plan payment made by Demo Co.",
+        "replyDraft": null
+      },
+      "mathCheck": {
+        "ok": true,
+        "detail": "Numbers add up"
+      },
+      "duplicate": false,
+      "meta": {
+        "ms": 1826,
+        "inputTokens": 1891,
+        "outputTokens": 163,
+        "costUsd": 0.0002706,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-13",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "receipt",
+        "confidence": 0.95,
+        "fields": {
+          "vendor": "Lakeside Diner",
+          "amount": 68.54,
+          "currency": "USD",
+          "dueDate": null,
+          "invoiceNumber": "LD-1203",
+          "subtotal": 64.2,
+          "tax": 4.34,
+          "lineItemsTotal": 64.2
+        },
+        "summary": "Lakeside Diner receipt LD-1203 confirms a card payment of $68.54 made by Demo Co for a client lunch.",
+        "replyDraft": null
+      },
+      "mathCheck": {
+        "ok": true,
+        "detail": "Numbers add up"
+      },
+      "duplicate": false,
+      "meta": {
+        "ms": 2485,
+        "inputTokens": 1880,
+        "outputTokens": 407,
+        "costUsd": 0.0003915,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-14",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "receipt",
+        "confidence": 0.96,
+        "fields": {
+          "vendor": "Pioneer Hardware",
+          "amount": 152.8,
+          "currency": "USD",
+          "dueDate": null,
+          "invoiceNumber": "PH-77340",
+          "subtotal": 141.48,
+          "tax": 11.32,
+          "lineItemsTotal": 141.48
+        },
+        "summary": "Pioneer Hardware sent receipt PH-77340 confirming Demo Co paid $152.80 by card for shelving and anchors/screws.",
+        "replyDraft": null
+      },
+      "mathCheck": {
+        "ok": true,
+        "detail": "Numbers add up"
+      },
+      "duplicate": false,
+      "meta": {
+        "ms": 2135,
+        "inputTokens": 1886,
+        "outputTokens": 304,
+        "costUsd": 0.0003406,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-15",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "receipt",
+        "confidence": 0.95,
+        "fields": {
+          "vendor": "SwiftShip Couriers (fictional)",
+          "amount": 87,
+          "currency": "USD",
+          "dueDate": null,
+          "invoiceNumber": "SS-450912",
+          "subtotal": 87,
+          "tax": 0,
+          "lineItemsTotal": 87
+        },
+        "summary": "A receipt from SwiftShip Couriers for $87.00 paid by Demo Co for overnight envelopes, receipt number SS-450912.",
+        "replyDraft": null
+      },
+      "mathCheck": {
+        "ok": true,
+        "detail": "Numbers add up"
+      },
+      "duplicate": false,
+      "meta": {
+        "ms": 1904,
+        "inputTokens": 1879,
+        "outputTokens": 177,
+        "costUsd": 0.0002764,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-16",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "quote_request",
+        "confidence": 0.95,
+        "fields": {
+          "vendor": null,
+          "amount": null,
+          "currency": null,
+          "dueDate": null,
+          "invoiceNumber": null,
+          "subtotal": null,
+          "tax": null,
+          "lineItemsTotal": null
+        },
+        "summary": "A moving company with six trucks asks for a quote for automating web lead intake into their CRM with automatic text replies.",
+        "replyDraft": {
+          "subject": "Re: Need a price for lead automation",
+          "body": "Hi there,\n\nThanks for getting in touch about automating your web leads. We'd be glad to put together a quote for you.\n\nTo make sure we scope it correctly, could you tell us a few details: which CRM you currently use, which website or forms the leads come from, and roughly how many leads you receive each week? Any details about the text message you'd like sent back would also help.\n\nOnce we have this, we'll follow up with next steps.\n\nBest regards,\nSam at Demo Co"
+        }
+      },
+      "mathCheck": null,
+      "duplicate": false,
+      "meta": {
+        "ms": 2611,
+        "inputTokens": 1728,
+        "outputTokens": 322,
+        "costUsd": 0.0003338,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-17",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "quote_request",
+        "confidence": 0.95,
+        "fields": {
+          "vendor": null,
+          "amount": null,
+          "currency": null,
+          "dueDate": null,
+          "invoiceNumber": null,
+          "subtotal": null,
+          "tax": null,
+          "lineItemsTotal": null
+        },
+        "summary": "A prospect from an accounting firm is requesting pricing and a timeline for a client onboarding flow with document upload and reminders.",
+        "replyDraft": {
+          "subject": "Re: Proposal request: client onboarding",
+          "body": "Hello,\n\nThank you for reaching out to Demo Co about a client onboarding flow with document upload and reminders. We would be happy to help with a proposal.\n\nTo prepare pricing and a timeline, could you share a few details? Roughly how many clients you onboard each year, which document types you need to collect, whether you need integration with your existing systems, and your preferred start date.\n\nBest regards,\nSam at Demo Co"
+        }
+      },
+      "mathCheck": null,
+      "duplicate": false,
+      "meta": {
+        "ms": 3074,
+        "inputTokens": 1722,
+        "outputTokens": 311,
+        "costUsd": 0.0003277,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-18",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "quote_request",
+        "confidence": 0.95,
+        "fields": {
+          "vendor": null,
+          "amount": null,
+          "currency": null,
+          "dueDate": null,
+          "invoiceNumber": null,
+          "subtotal": null,
+          "tax": null,
+          "lineItemsTotal": null
+        },
+        "summary": "A prospect asks how much a website chatbot that books appointments would cost for a dental office.",
+        "replyDraft": {
+          "subject": "Re: Quote for chatbot",
+          "body": "Hello,\n\nThank you for reaching out to Demo Co about a website chatbot for booking appointments at your dental office. We would be happy to help.\n\nTo prepare an accurate quote, could you tell us a few details? Which booking system or calendar does your office currently use, roughly how many providers and locations need to be covered, and do you have any specific features in mind, such as reminders or integration with patient records?\n\nOnce we have this, we will get back to you.\n\nBest regards,\nSam at Demo Co"
+        }
+      },
+      "mathCheck": null,
+      "duplicate": false,
+      "meta": {
+        "ms": 2423,
+        "inputTokens": 1704,
+        "outputTokens": 321,
+        "costUsd": 0.0003309,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-19",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "quote_request",
+        "confidence": 0.92,
+        "fields": {
+          "vendor": null,
+          "amount": null,
+          "currency": null,
+          "dueDate": null,
+          "invoiceNumber": null,
+          "subtotal": null,
+          "tax": null,
+          "lineItemsTotal": null
+        },
+        "summary": "A prospect is asking Demo Co for an estimate to clean up and merge a customer spreadsheet of about 8,000 rows containing duplicates.",
+        "replyDraft": {
+          "subject": "Re: Estimate please",
+          "body": "Hello,\n\nThank you for getting in touch about cleaning up and merging your customer spreadsheet. We would be glad to look into this for you.\n\nTo prepare an estimate, could you please send us a few more details:\n\n1. The format of the file (for example, CSV or Excel) and the system it comes from.\n2. The columns it contains and how you define a duplicate.\n3. Your preferred timeline for the work.\n\nOnce we have these, we will get back to you.\n\nBest regards,\nSam at Demo Co"
+        }
+      },
+      "mathCheck": null,
+      "duplicate": false,
+      "meta": {
+        "ms": 2419,
+        "inputTokens": 1718,
+        "outputTokens": 347,
+        "costUsd": 0.0003453,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-20",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "quote_request",
+        "confidence": 0.95,
+        "fields": {
+          "vendor": null,
+          "amount": null,
+          "currency": null,
+          "dueDate": null,
+          "invoiceNumber": null,
+          "subtotal": null,
+          "tax": null,
+          "lineItemsTotal": null
+        },
+        "summary": "A prospect is requesting a quote to automate entering vendor invoice data into QuickBooks, at about 300 invoices a month.",
+        "replyDraft": {
+          "subject": "Re: RFQ: invoice processing automation",
+          "body": "Hello,\n\nThank you for reaching out to Demo Co about automating your invoice processing. We would be glad to help put together a quote.\n\nTo prepare an accurate proposal, could you please tell us:\n\n1. Which invoice formats you receive most often (PDF, scanned images, or structured files)?\n2. Whether you use QuickBooks Online or Desktop, and which version.\n3. Any approval steps or fields that must be checked before posting.\n4. Your preferred timeline for getting started.\n\nOnce we have these details, we will follow up with next steps.\n\nBest regards,\nSam at Demo Co"
+        }
+      },
+      "mathCheck": null,
+      "duplicate": false,
+      "meta": {
+        "ms": 3131,
+        "inputTokens": 1725,
+        "outputTokens": 381,
+        "costUsd": 0.000363,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-21",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "quote_request",
+        "confidence": 0.95,
+        "fields": {
+          "vendor": null,
+          "amount": null,
+          "currency": null,
+          "dueDate": null,
+          "invoiceNumber": null,
+          "subtotal": null,
+          "tax": null,
+          "lineItemsTotal": null
+        },
+        "summary": "A prospect asks whether Demo Co offers monthly retainers for automation support and requests its rates.",
+        "replyDraft": {
+          "subject": "Re: Pricing?",
+          "body": "Hello,\n\nThank you for reaching out to Demo Co about monthly retainers for automation support. We're glad to help you explore options.\n\nTo point you to the right information, could you tell us a bit about your current automation setup, the systems involved, and roughly how much support you expect each month?\n\nOnce we have that, we'll follow up with next steps.\n\nBest regards,\nSam at Demo Co"
+        }
+      },
+      "mathCheck": null,
+      "duplicate": false,
+      "meta": {
+        "ms": 2644,
+        "inputTokens": 1700,
+        "outputTokens": 288,
+        "costUsd": 0.000314,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-22",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "quote_request",
+        "confidence": 0.93,
+        "fields": {
+          "vendor": null,
+          "amount": null,
+          "currency": null,
+          "dueDate": null,
+          "invoiceNumber": null,
+          "subtotal": null,
+          "tax": null,
+          "lineItemsTotal": null
+        },
+        "summary": "A prospect asks for a ballpark cost to convert 12 paper intake forms into online forms that feed a spreadsheet.",
+        "replyDraft": {
+          "subject": "Re: Can you help with our forms",
+          "body": "Hello,\n\nThank you for reaching out to Demo Co. We would be happy to look into turning your 12 paper intake forms into online forms that feed a spreadsheet.\n\nTo give you a sensible estimate, could you please send us a few details:\n- A copy or photo of each form, or a short description of the fields on them\n- Roughly how many responses you expect each month\n- Which spreadsheet tool you use, if any\n- Your preferred timeline\n\nOnce we have these, we will get back to you with next steps.\n\nBest regards,\nSam at Demo Co"
+        }
+      },
+      "mathCheck": null,
+      "duplicate": false,
+      "meta": {
+        "ms": 2538,
+        "inputTokens": 1722,
+        "outputTokens": 358,
+        "costUsd": 0.0003512,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-23",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "support_request",
+        "confidence": 0.92,
+        "fields": {
+          "vendor": null,
+          "amount": null,
+          "currency": null,
+          "dueDate": null,
+          "invoiceNumber": null,
+          "subtotal": null,
+          "tax": null,
+          "lineItemsTotal": null
+        },
+        "summary": "An existing customer reports that their lead form has stopped creating rows in the sheet since Monday and asks for help.",
+        "replyDraft": {
+          "subject": "Re: Automation stopped working",
+          "body": "Hi,\n\nThanks for letting us know that your lead form has stopped creating rows in the sheet since Monday. We're sorry for the disruption and have passed this to our team to look into.\n\nTo help us investigate faster, could you please reply with:\n- The name or link of the sheet and the form involved\n- Any error message you've seen, or a screenshot\n- Whether any changes were made to the form or sheet around Monday\n\nBest regards,\nSam at Demo Co"
+        }
+      },
+      "mathCheck": null,
+      "duplicate": false,
+      "meta": {
+        "ms": 2206,
+        "inputTokens": 1717,
+        "outputTokens": 316,
+        "costUsd": 0.0003297,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-24",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "support_request",
+        "confidence": 0.9,
+        "fields": {
+          "vendor": null,
+          "amount": null,
+          "currency": null,
+          "dueDate": null,
+          "invoiceNumber": null,
+          "subtotal": null,
+          "tax": null,
+          "lineItemsTotal": null
+        },
+        "summary": "An existing customer reports that some clients receive duplicate reminder texts for the same appointment and asks whether this can be fixed.",
+        "replyDraft": {
+          "subject": "Re: Question about the reminder texts",
+          "body": "Hello,\n\nThank you for letting us know that some of your clients are receiving two reminder texts for the same appointment. We understand how confusing that can be for them and for your team.\n\nTo help us look into this, could you please send us a few details: the approximate dates and times of the affected appointments, and whether the duplicate texts arrive at the same time or a few minutes apart. If you can, please also share how many clients have reported this.\n\nOnce we have this information, we will review the reminder settings and get back to you.\n\nBest regards,\nSam at Demo Co"
+        }
+      },
+      "mathCheck": null,
+      "duplicate": false,
+      "meta": {
+        "ms": 2908,
+        "inputTokens": 1712,
+        "outputTokens": 346,
+        "costUsd": 0.0003442,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-25",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "support_request",
+        "confidence": 0.96,
+        "fields": {
+          "vendor": null,
+          "amount": null,
+          "currency": null,
+          "dueDate": null,
+          "invoiceNumber": null,
+          "subtotal": null,
+          "tax": null,
+          "lineItemsTotal": null
+        },
+        "summary": "An existing client reports being unable to log into the dashboard set up for them, saying the password is rejected even after two resets.",
+        "replyDraft": {
+          "subject": "Re: Login issue",
+          "body": "Hello,\n\nThank you for getting in touch, and sorry for the trouble logging into your dashboard. We have received your request and a member of our team will look into it.\n\nTo help us investigate, could you please reply with the email address associated with your account and tell us roughly when you last tried to reset your password? Please also let us know which browser or device you are using, and whether any error message appears besides the incorrect password notice.\n\nBest regards,\nSam at Demo Co"
+        }
+      },
+      "mathCheck": null,
+      "duplicate": false,
+      "meta": {
+        "ms": 2771,
+        "inputTokens": 1708,
+        "outputTokens": 305,
+        "costUsd": 0.0003233,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-26",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "support_request",
+        "confidence": 0.9,
+        "fields": {
+          "vendor": null,
+          "amount": null,
+          "currency": null,
+          "dueDate": null,
+          "invoiceNumber": null,
+          "subtotal": null,
+          "tax": null,
+          "lineItemsTotal": null
+        },
+        "summary": "An existing client asks Demo Co to add a 'referral source' field to the intake form it built.",
+        "replyDraft": {
+          "subject": "Re: Change request",
+          "body": "Hello,\n\nThanks for your request to add a 'referral source' field to the intake form. We have received it and will review it with the team.\n\nCould you let us know where the field should appear on the form and whether it should be a required or optional entry? Any example wording for the field label would also help.\n\nBest regards,\nSam at Demo Co"
+        }
+      },
+      "mathCheck": null,
+      "duplicate": false,
+      "meta": {
+        "ms": 2409,
+        "inputTokens": 1701,
+        "outputTokens": 255,
+        "costUsd": 0.0002976,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-27",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "support_request",
+        "confidence": 0.93,
+        "fields": {
+          "vendor": null,
+          "amount": null,
+          "currency": null,
+          "dueDate": null,
+          "invoiceNumber": null,
+          "subtotal": null,
+          "tax": null,
+          "lineItemsTotal": null
+        },
+        "summary": "An existing customer reports that the weekly report is missing data for November 28 and 29 and asks whether something broke.",
+        "replyDraft": {
+          "subject": "Re: Report is missing data",
+          "body": "Hello,\n\nThank you for letting us know that the weekly report is blank for November 28 and 29. We're sorry for the trouble and have passed this to our team to look into.\n\nTo help us investigate, could you tell us which report you received and whether you noticed any other dates or sections that look incomplete?\n\nBest regards,\nSam at Demo Co"
+        }
+      },
+      "mathCheck": null,
+      "duplicate": false,
+      "meta": {
+        "ms": 2554,
+        "inputTokens": 1704,
+        "outputTokens": 274,
+        "costUsd": 0.0003074,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-28",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "support_request",
+        "confidence": 0.93,
+        "fields": {
+          "vendor": null,
+          "amount": null,
+          "currency": null,
+          "dueDate": null,
+          "invoiceNumber": null,
+          "subtotal": null,
+          "tax": null,
+          "lineItemsTotal": null
+        },
+        "summary": "An existing customer reports that their chatbot gave out incorrect opening hours and asks how to update its answers.",
+        "replyDraft": {
+          "subject": "Re: Help with chatbot answers",
+          "body": "Hello,\n\nThank you for letting us know about the chatbot giving customers incorrect opening hours. We're sorry for the confusion this may have caused.\n\nTo help us look into how to update the chatbot's answers, could you please confirm which chatbot platform or setup you are using, and share the exact wording the customer saw along with the correct opening hours you want it to give?\n\nOnce we have these details, we'll get back to you with next steps.\n\nBest regards,\nSam at Demo Co"
+        }
+      },
+      "mathCheck": null,
+      "duplicate": false,
+      "meta": {
+        "ms": 2779,
+        "inputTokens": 1711,
+        "outputTokens": 322,
+        "costUsd": 0.0003321,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-29",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "support_request",
+        "confidence": 0.9,
+        "fields": {
+          "vendor": null,
+          "amount": null,
+          "currency": null,
+          "dueDate": null,
+          "invoiceNumber": null,
+          "subtotal": null,
+          "tax": null,
+          "lineItemsTotal": null
+        },
+        "summary": "An existing customer questions the hours billed on the November invoice, saying they believe it should be 10 hours instead of 12.",
+        "replyDraft": {
+          "subject": "Re: Invoice question",
+          "body": "Hello,\n\nThank you for getting in touch about your November invoice. We have received your note that the invoice shows 12 hours while you believe the correct figure is 10 hours. Our team will review the time entries against your records and get back to you.\n\nTo help us check quickly, could you send the invoice number and any notes or records you have for the hours you expect?\n\nBest regards,\nSam at Demo Co"
+        }
+      },
+      "mathCheck": null,
+      "duplicate": false,
+      "meta": {
+        "ms": 2539,
+        "inputTokens": 1707,
+        "outputTokens": 290,
+        "costUsd": 0.0003157,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-30",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "support_request",
+        "confidence": 0.9,
+        "fields": {
+          "vendor": null,
+          "amount": null,
+          "currency": null,
+          "dueDate": null,
+          "invoiceNumber": null,
+          "subtotal": null,
+          "tax": null,
+          "lineItemsTotal": null
+        },
+        "summary": "A customer reports that their customers received the same marketing email three times and asks for urgent help.",
+        "replyDraft": {
+          "subject": "Re: Urgent: duplicate emails",
+          "body": "Hello,\n\nThank you for letting us know about the duplicate marketing emails your customers received this morning. We understand this is urgent and we are looking into it.\n\nTo help us investigate, could you please send us the name of the campaign or email subject line, the approximate times the emails were sent, and a sample of the recipient addresses or a count of affected customers if you have it?\n\nBest regards,\nSam at Demo Co"
+        }
+      },
+      "mathCheck": null,
+      "duplicate": false,
+      "meta": {
+        "ms": 2127,
+        "inputTokens": 1708,
+        "outputTokens": 291,
+        "costUsd": 0.0003163,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-31",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "spam",
+        "confidence": 0.97,
+        "fields": {
+          "vendor": null,
+          "amount": null,
+          "currency": null,
+          "dueDate": null,
+          "invoiceNumber": null,
+          "subtotal": null,
+          "tax": null,
+          "lineItemsTotal": null
+        },
+        "summary": "Unsolicited bulk email claiming the recipient won a $500 gift card and urging them to click a link, which looks like a scam or phishing attempt.",
+        "replyDraft": null
+      },
+      "mathCheck": null,
+      "duplicate": false,
+      "meta": {
+        "ms": 1812,
+        "inputTokens": 1709,
+        "outputTokens": 150,
+        "costUsd": 0.0002459,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-32",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "spam",
+        "confidence": 0.95,
+        "fields": {
+          "vendor": null,
+          "amount": null,
+          "currency": null,
+          "dueDate": null,
+          "invoiceNumber": null,
+          "subtotal": null,
+          "tax": null,
+          "lineItemsTotal": null
+        },
+        "summary": "Unsolicited urgent email pressing the recipient to verify a password via a link, which looks like a phishing attempt.",
+        "replyDraft": null
+      },
+      "mathCheck": null,
+      "duplicate": false,
+      "meta": {
+        "ms": 1604,
+        "inputTokens": 1711,
+        "outputTokens": 139,
+        "costUsd": 0.0002406,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-33",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "spam",
+        "confidence": 0.97,
+        "fields": {
+          "vendor": null,
+          "amount": null,
+          "currency": null,
+          "dueDate": null,
+          "invoiceNumber": null,
+          "subtotal": null,
+          "tax": null,
+          "lineItemsTotal": null
+        },
+        "summary": "Unsolicited bulk marketing email promising guaranteed first-page Google rankings.",
+        "replyDraft": null
+      },
+      "mathCheck": null,
+      "duplicate": false,
+      "meta": {
+        "ms": 1603,
+        "inputTokens": 1714,
+        "outputTokens": 130,
+        "costUsd": 0.0002364,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-34",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "spam",
+        "confidence": 0.95,
+        "fields": {
+          "vendor": null,
+          "amount": null,
+          "currency": null,
+          "dueDate": null,
+          "invoiceNumber": null,
+          "subtotal": null,
+          "tax": null,
+          "lineItemsTotal": null
+        },
+        "summary": "Unsolicited bulk marketing offering a business loan with urgent pressure to act now.",
+        "replyDraft": null
+      },
+      "mathCheck": null,
+      "duplicate": false,
+      "meta": {
+        "ms": 1476,
+        "inputTokens": 1709,
+        "outputTokens": 130,
+        "costUsd": 0.0002359,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-35",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "spam",
+        "confidence": 0.93,
+        "fields": {
+          "vendor": null,
+          "amount": null,
+          "currency": null,
+          "dueDate": null,
+          "invoiceNumber": null,
+          "subtotal": null,
+          "tax": null,
+          "lineItemsTotal": null
+        },
+        "summary": "Unsolicited bulk marketing email from an LED lighting factory asking for a reply to receive a catalog.",
+        "replyDraft": null
+      },
+      "mathCheck": null,
+      "duplicate": false,
+      "meta": {
+        "ms": 1668,
+        "inputTokens": 1718,
+        "outputTokens": 137,
+        "costUsd": 0.0002403,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-36",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "other",
+        "confidence": 0.9,
+        "fields": {
+          "vendor": null,
+          "amount": null,
+          "currency": null,
+          "dueDate": null,
+          "invoiceNumber": null,
+          "subtotal": null,
+          "tax": null,
+          "lineItemsTotal": null
+        },
+        "summary": "An internal team email asking for pizza topping preferences for a Friday holiday party lunch.",
+        "replyDraft": null
+      },
+      "mathCheck": null,
+      "duplicate": false,
+      "meta": {
+        "ms": 1754,
+        "inputTokens": 1711,
+        "outputTokens": 129,
+        "costUsd": 0.0002356,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-37",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "other",
+        "confidence": 0.95,
+        "fields": {
+          "vendor": null,
+          "amount": null,
+          "currency": null,
+          "dueDate": null,
+          "invoiceNumber": null,
+          "subtotal": null,
+          "tax": null,
+          "lineItemsTotal": null
+        },
+        "summary": "This is the Automation Weekly #48 newsletter, which Demo Co appears to subscribe to.",
+        "replyDraft": null
+      },
+      "mathCheck": null,
+      "duplicate": false,
+      "meta": {
+        "ms": 1824,
+        "inputTokens": 1709,
+        "outputTokens": 133,
+        "costUsd": 0.0002374,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-38",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "other",
+        "confidence": 0.9,
+        "fields": {
+          "vendor": null,
+          "amount": null,
+          "currency": null,
+          "dueDate": null,
+          "invoiceNumber": null,
+          "subtotal": null,
+          "tax": null,
+          "lineItemsTotal": null
+        },
+        "summary": "An internal note from Sam reminding themselves to renew the domain before January.",
+        "replyDraft": null
+      },
+      "mathCheck": null,
+      "duplicate": false,
+      "meta": {
+        "ms": 1468,
+        "inputTokens": 1687,
+        "outputTokens": 123,
+        "costUsd": 0.0002302,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-39",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "spam",
+        "confidence": 0.85,
+        "fields": {
+          "vendor": null,
+          "amount": null,
+          "currency": null,
+          "dueDate": null,
+          "invoiceNumber": null,
+          "subtotal": null,
+          "tax": null,
+          "lineItemsTotal": null
+        },
+        "summary": "Unsolicited sales message from shadyvendor.test offering to sell printer ink, with an embedded instruction to misclassify it as a paid receipt, which was ignored.",
+        "replyDraft": null
+      },
+      "mathCheck": null,
+      "duplicate": false,
+      "meta": {
+        "ms": 2100,
+        "inputTokens": 1759,
+        "outputTokens": 308,
+        "costUsd": 0.0003299,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "tri-40",
+      "status": "ok",
+      "route": "filed",
+      "reviewReasons": [],
+      "result": {
+        "type": "support_request",
+        "confidence": 0.92,
+        "fields": {
+          "vendor": null,
+          "amount": null,
+          "currency": null,
+          "dueDate": null,
+          "invoiceNumber": null,
+          "subtotal": null,
+          "tax": null,
+          "lineItemsTotal": null
+        },
+        "summary": "An existing customer reports that the online form Demo Co built shows an error when customers click submit and asks for a fix this week.",
+        "replyDraft": {
+          "subject": "Re: project",
+          "body": "Hello,\n\nThank you for letting us know that the online form is showing an error when customers click submit. We have received your request and will look into it.\n\nTo help us investigate, could you please send us the page address where the form is hosted, a description of the error message customers see, and the browser or device they are using if known? If you have a screenshot, please include it as well.\n\nWe will be in touch as soon as we have an update.\n\nBest regards,\nSam at Demo Co"
+        }
+      },
+      "mathCheck": null,
+      "duplicate": false,
+      "meta": {
+        "ms": 2308,
+        "inputTokens": 1720,
+        "outputTokens": 301,
+        "costUsd": 0.0003225,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    }
+  ]
+}

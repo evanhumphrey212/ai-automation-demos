@@ -126,8 +126,9 @@ const sheetsCred = `{ googleSheetsOAuth2Api: { id: ${JSON.stringify(CREDS.sheets
 const doc = `{ __rl: true, mode: 'id', value: ${JSON.stringify(SHEETS.inboxId)}, cachedResultName: 'Demo Co Inbox Log' }`;
 const ifBool = (name: string, left: string) =>
   `ifElse({ version: 2.4, config: { name: ${JSON.stringify(name)}, parameters: { conditions: { combinator: 'and', options: { caseSensitive: true, leftValue: '', typeValidation: 'loose', version: 2 }, conditions: [{ leftValue: expr(${JSON.stringify(left)}), rightValue: true, operator: { type: 'boolean', operation: 'true', singleValue: true } }] } } } })`;
+const SLIM = !!process.env.SLIM;
 const code = (name: string, js: string, sample: string) =>
-  `node({ type: 'n8n-nodes-base.code', version: 2, config: { name: ${JSON.stringify(name)}, parameters: { mode: 'runOnceForEachItem', language: 'javaScript', jsCode: ${JSON.stringify(js)} } }, output: [${sample}] })`;
+  `node({ type: 'n8n-nodes-base.code', version: 2, config: { name: ${JSON.stringify(name)}, parameters: { mode: 'runOnceForEachItem', language: 'javaScript', jsCode: ${JSON.stringify(SLIM ? "return { json: $json };" : js)} } }, output: [${sample}] })`;
 const respond = (name: string, body: string, codeNum = 200) =>
   `node({ type: 'n8n-nodes-base.respondToWebhook', version: 1.5, config: { name: ${JSON.stringify(name)}, parameters: { respondWith: 'json', responseBody: expr(${JSON.stringify(body)}), options: { responseCode: ${codeNum} } } } })`;
 const append = (name: string, tab: string) =>
@@ -198,15 +199,13 @@ export default workflow('doc-triage', 'Demo Co: inbox triage', { settings: { exe
   .add(note)
   .add(emailWebhook)
   .to(prepare)
-  .to(isValid.onTrue(findLogged.to(alreadyLogged.onTrue(buildDuplicate.to(replyDuplicate)).onFalse(hasPdf))).onFalse(rejectInvalid))
-  .add(hasPdf)
-  .to(hasPdf.onTrue(extractPdf.to(buildRequest)).onFalse(buildRequest))
+  .to(isValid.onTrue(hasPdf.onTrue(extractPdf.to(buildRequest)).onFalse(buildRequest)).onFalse(rejectInvalid))
   .add(buildRequest)
-  .to(askClaude)
+  .to(findLogged)
+  .to(alreadyLogged.onTrue(buildDuplicate.to(replyDuplicate)).onFalse(askClaude))
+  .add(askClaude)
   .to(parse)
-  .to(hasFile.onTrue(saveToDrive.to(needsReview)).onFalse(needsReview))
-  .add(needsReview)
-  .to(needsReview.onTrue(appendReview).onFalse(appendFiled))
+  .to(hasFile.onTrue(saveToDrive.to(needsReview.onTrue(appendReview).onFalse(appendFiled))).onFalse(needsReview))
   .add(appendReview)
   .to(shouldDraft.onTrue(draftReply.to(replyResult)).onFalse(replyResult))
   .add(appendFiled)

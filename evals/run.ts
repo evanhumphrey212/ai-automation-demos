@@ -109,12 +109,14 @@ async function main() {
   mkdirSync(outDir, { recursive: true });
   const ranAt = new Date().toISOString();
   const model = process.env.AI_MODEL_ID || DEFAULT_MODEL_ID;
+  // n8n dedupes by email within a run tag, so each eval run starts with an empty CRM.
+  const runTag = `eval-${ranAt}`;
 
   if (demo === "lead") {
     let items: LeadItem[] = loadLeadItems();
     if (only) items = items.filter((i) => only.split(",").includes(i.id));
     const outputs = await pool(items, 4, (item) =>
-      target === "code" ? runLead(item.input) : postJson<LeadRun>(webhook!, item.input),
+      target === "code" ? runLead(item.input) : postJson<LeadRun>(webhook!, { ...item.input, runTag }),
     );
     const scores = scoreLead(items, outputs);
     const base = `lead-${target}`;
@@ -129,7 +131,7 @@ async function main() {
       const { input, pdf } = await triageInputFor(item);
       if (target === "code") return runTriage(input);
       const { attachmentText: _t, ...noText } = input;
-      return postJson<TriageRun>(webhook!, { ...noText, attachmentBase64: pdf?.toString("base64") });
+      return postJson<TriageRun>(webhook!, { ...noText, runTag, attachmentBase64: pdf?.toString("base64") });
     });
     const scores = scoreTriage(items, outputs);
     const base = `triage-${target}`;

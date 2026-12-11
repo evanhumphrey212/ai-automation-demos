@@ -4,6 +4,13 @@ import { getSessionId } from "@/lib/session";
 const when = (iso: string) => new Date(iso).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 const demoName = { lead: "Lead intake", triage: "Inbox triage" } as const;
 
+const failureText: Record<string, string> = {
+  quota: "out of AI credit",
+  timeout: "the AI took too long",
+  bad_reply: "the AI reply didn't fit the format",
+  provider: "the AI service returned an error",
+};
+
 export async function RunLog() {
   let rows: RunRow[] = [];
   try {
@@ -30,7 +37,7 @@ export async function RunLog() {
             <td className="py-2 pr-4">{demoName[r.demo]}{r.session_id === null ? <span className="text-muted-foreground"> (example)</span> : null}</td>
             <td className="py-2 pr-4">
               {r.status === "failed" ? (
-                <span role="alert" className="font-semibold text-stamp-review">Failed: {r.error ?? "unknown error"}</span>
+                <span role="alert" className="font-semibold text-stamp-review">Failed: {failureText[r.error ?? ""] ?? "the AI step failed"}</span>
               ) : r.route === "review" ? (
                 <span className="text-stamp-review">Sent to review</span>
               ) : (

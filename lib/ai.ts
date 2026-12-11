@@ -1,4 +1,4 @@
-import { generateText, Output, type LanguageModel } from "ai";
+import { generateText, NoObjectGeneratedError, Output, type LanguageModel } from "ai";
 import type { z } from "zod";
 
 export const DEFAULT_MODEL_ID = "anthropic/claude-haiku-5.5";
@@ -63,6 +63,20 @@ export function errorMessage(e: unknown): string {
   return String(e).slice(0, 300);
 }
 
+export type ErrorCode = "quota" | "timeout" | "bad_reply" | "provider";
+
+/**
+ * A short, safe label for a failed AI call. This is what gets stored and shown on the
+ * site; the provider's own message can carry internal details, so it only goes to server logs.
+ */
+export function errorCode(e: unknown): ErrorCode {
+  if (isQuotaError(e)) return "quota";
+  const name = (e as { name?: string })?.name;
+  if (name === "TimeoutError" || name === "AbortError") return "timeout";
+  if (NoObjectGeneratedError.isInstance(e) || e instanceof SyntaxError) return "bad_reply";
+  return "provider";
+}
+
 /** True when the gateway says we're out of credit (402) or rate limited (429). */
 export function isQuotaError(e: unknown): boolean {
   const status = (e as { statusCode?: number })?.statusCode;
@@ -79,6 +93,11 @@ export function fence(tag: string, text: string): string {
   return `<${tag}>\n${cleaned}\n</${tag}>`;
 }
 
+/** Longest reply one call may produce; a full result is well under 1,000 tokens. */
+export const MAX_OUTPUT_TOKENS = 1500;
+/** Time limit for one AI call. */
+export const CALL_TIMEOUT_MS = 30_000;
+
 /** One structured-output call: the reply must parse against the schema or it throws (and withRetry tries again). */
 export async function structuredCall<S extends z.ZodType>(opts: { model: LanguageModel; schema: S; system: string; prompt: string }) {
   const r = await generateText({
@@ -88,6 +107,8 @@ export async function structuredCall<S extends z.ZodType>(opts: { model: Languag
     output: Output.object({ schema: opts.schema }),
     maxRetries: 0,
     temperature: 0,
+    maxOutputTokens: MAX_OUTPUT_TOKENS,
+    abortSignal: AbortSignal.timeout(CALL_TIMEOUT_MS),
   });
   return { object: r.output as z.infer<S>, inputTokens: r.usage.inputTokens ?? 0, outputTokens: r.usage.outputTokens ?? 0 };
 }

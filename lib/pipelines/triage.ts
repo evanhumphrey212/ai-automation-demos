@@ -4,6 +4,7 @@ import {
   costUsd,
   defaultModel,
   errorMessage,
+  errorCode,
   isQuotaError,
   fence,
   modelIdOf,
@@ -95,14 +96,16 @@ export async function runTriage(input: TriageInput, deps: { model?: LanguageMode
       meta: { ms: Date.now() - started, inputTokens, outputTokens, costUsd: costUsd(modelId, inputTokens, outputTokens), attempts, model: modelId },
     };
   } catch (e) {
+    const cause = e instanceof RetryError ? e.cause : e;
+    console.error("[triage] AI step failed:", errorMessage(cause));
     return {
       status: "failed",
       mathCheck: null,
       route: "review",
       reviewReasons: ["The AI step failed; a person should handle this email"],
       meta: { ms: Date.now() - started, inputTokens: 0, outputTokens: 0, costUsd: 0, attempts: e instanceof RetryError ? e.attempts : 1, model: modelId },
-      error: errorMessage(e instanceof RetryError ? e.cause : e),
-      errorKind: isQuotaError(e instanceof RetryError ? e.cause : e) ? "quota" : "other",
+      error: errorCode(cause),
+      errorKind: isQuotaError(cause) ? "quota" : "other",
     };
   }
 }

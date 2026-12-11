@@ -133,3 +133,43 @@ describe("quota errors", () => {
     expect(r.meta.attempts).toBe(1);
   });
 });
+
+describe("failure details stay on the server", () => {
+  it("stores a short code instead of the provider's error text", async () => {
+    const err = new Error("upstream 500 from gw-internal-7, request req_abc123");
+    const r = await runLead(input, { model: mockModel([err, err]) });
+    expect(r.error).toBe("provider");
+  });
+  it("calls a reply that never parses a bad reply", async () => {
+    const r = await runLead(input, { model: mockModel(["nope", "still nope"]) });
+    expect(r.error).toBe("bad_reply");
+  });
+  it("calls an out-of-credit failure quota", async () => {
+    const err = Object.assign(new Error("Insufficient funds on key vck_x"), { statusCode: 402 });
+    const r = await runLead(input, { model: mockModel([err]) });
+    expect(r.error).toBe("quota");
+  });
+});
+
+describe("limits on each AI call", () => {
+  it("caps the reply length and sets a time limit", async () => {
+    const seen: { maxOutputTokens?: number; abortSignal?: AbortSignal }[] = [];
+    const { MockLanguageModelV4 } = await import("ai/test");
+    const model = new MockLanguageModelV4({
+      provider: "mock",
+      modelId: "anthropic/claude-haiku-5.5",
+      doGenerate: async (opts) => {
+        seen.push({ maxOutputTokens: opts.maxOutputTokens, abortSignal: opts.abortSignal });
+        return {
+          content: [{ type: "text", text: result() }],
+          finishReason: { unified: "stop", raw: "end_turn" },
+          usage: { inputTokens: { total: 10, noCache: 10, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 10, text: 10, reasoning: 0 } },
+          warnings: [],
+        } as never;
+      },
+    });
+    await runLead(input, { model });
+    expect(seen[0].maxOutputTokens).toBe(1500);
+    expect(seen[0].abortSignal).toBeInstanceOf(AbortSignal);
+  });
+});

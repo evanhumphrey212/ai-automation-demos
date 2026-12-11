@@ -3,6 +3,7 @@ import {
   costUsd,
   defaultModel,
   errorMessage,
+  errorCode,
   isQuotaError,
   fence,
   modelIdOf,
@@ -77,13 +78,15 @@ export async function runLead(input: LeadInput, deps: { model?: LanguageModel } 
     };
   } catch (e) {
     const attempts = e instanceof RetryError ? e.attempts : 1;
+    const cause = e instanceof RetryError ? e.cause : e;
+    console.error("[lead] AI step failed:", errorMessage(cause));
     return {
       status: "failed",
       route: "review",
       reviewReasons: ["The AI step failed; a person should handle this lead"],
       meta: { ms: Date.now() - started, inputTokens: 0, outputTokens: 0, costUsd: 0, attempts, model: modelId },
-      error: errorMessage(e instanceof RetryError ? e.cause : e),
-      errorKind: isQuotaError(e instanceof RetryError ? e.cause : e) ? "quota" : "other",
+      error: errorCode(cause),
+      errorKind: isQuotaError(cause) ? "quota" : "other",
     };
   }
 }

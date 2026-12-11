@@ -10,6 +10,8 @@ export type LeadScores = {
   bandAcc: number;
   fieldExact: number;
   reviewRecall: number;
+  /** Share of all items routed to review, so recall can't be bought by reviewing everything. */
+  reviewRate: number;
   failures: number;
   avgMs: number;
   avgCostUsd: number;
@@ -22,6 +24,8 @@ export type TriageScores = {
   fieldExact: number;
   mathCatch: number;
   reviewRecall: number;
+  /** Share of all items routed to review, so recall can't be bought by reviewing everything. */
+  reviewRate: number;
   failures: number;
   avgMs: number;
   avgCostUsd: number;
@@ -85,6 +89,7 @@ export function scoreLead(items: LeadItem[], outputs: LeadRun[]): LeadScores {
     bandAcc: ratio(band, n),
     fieldExact: ratio(fieldHits, fieldTotal),
     reviewRecall: ratio(reviewHits, reviewTotal),
+    reviewRate: ratio(outputs.filter((o) => o?.route === "review").length, n),
     failures,
     avgMs: avg(outputs.map((o) => o.meta.ms)),
     avgCostUsd: avg(outputs.map((o) => o.meta.costUsd)),
@@ -128,6 +133,7 @@ export function scoreTriage(items: TriageItem[], outputs: TriageRun[]): TriageSc
     fieldExact: ratio(fieldHits, fieldTotal),
     mathCatch: ratio(mathHits, mathTotal),
     reviewRecall: ratio(reviewHits, reviewTotal),
+    reviewRate: ratio(outputs.filter((o) => o?.route === "review").length, n),
     failures,
     avgMs: avg(outputs.map((o) => o.meta.ms)),
     avgCostUsd: avg(outputs.map((o) => o.meta.costUsd)),

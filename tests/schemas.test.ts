@@ -75,3 +75,13 @@ describe("loadPrompt", () => {
     expect(loadPrompt("triage-system")).toContain("<email>");
   });
 });
+
+describe("leadResultSchema reasons", () => {
+  const withReasons = (n: number) => ({ ...validLead, scoreReasons: Array.from({ length: n }, (_, i) => `r${i}`) });
+  it("accepts up to 8 score reasons", () => {
+    expect(leadResultSchema.safeParse(withReasons(8)).success).toBe(true);
+  });
+  it("rejects 9 score reasons", () => {
+    expect(leadResultSchema.safeParse(withReasons(9)).success).toBe(false);
+  });
+});

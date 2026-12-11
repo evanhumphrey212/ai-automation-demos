@@ -1,0 +1,1559 @@
+{
+  "demo": "lead",
+  "target": "code",
+  "model": "anthropic/claude-haiku-5.5",
+  "ranAt": "2026-12-11T02:26:39.045Z",
+  "scores": {
+    "n": 40,
+    "labelAcc": 0.975,
+    "bandAcc": 0.975,
+    "fieldExact": 1,
+    "reviewRecall": 0.8888888888888888,
+    "reviewRate": 0.3,
+    "failures": 0,
+    "avgMs": 4551.65,
+    "avgCostUsd": 0.0005783800000000001,
+    "confusion": {
+      "hot": {
+        "hot": 13,
+        "warm": 1
+      },
+      "warm": {
+        "warm": 11
+      },
+      "cold": {
+        "cold": 9
+      },
+      "spam": {
+        "spam": 6
+      }
+    }
+  },
+  "outputs": [
+    {
+      "id": "lead-01",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Dana Ortiz",
+          "email": "dana@ortizdental.example",
+          "company": "Ortiz Dental",
+          "need": "Set up automated text and email appointment reminders connected to their scheduling software, plus a waitlist that fills cancellations, to reduce no-shows across their two-location dental practice.",
+          "budgetUsd": 6000,
+          "timeline": "Start in January"
+        },
+        "score": 100,
+        "scoreReasons": [
+          "Specific automation and integration need that fits Demo Co's services (+30)",
+          "Stated budget of $6,000, above $1,500 (+25)",
+          "Stated January start, a specific near-term timeline (+20)",
+          "Owner who can approve the spend (+15)",
+          "Named dental practice with clear business context (+10)"
+        ],
+        "label": "hot",
+        "confidence": 0.9,
+        "followUpDraft": {
+          "subject": "Re: Reducing no-shows at Ortiz Dental",
+          "body": "Hi Dana,\n\nThank you for reaching out. It sounds like you want automated text and email reminders linked to your scheduling software, plus a waitlist that fills cancelled slots, to cut the roughly 15 weekly no-shows across your two locations.\n\nA couple of questions so we can prepare: Which scheduling software are you using, and do both locations share one system? And do you have a rough sense of how many patients you'd want on the waitlist at launch?\n\nWould you be open to a 20-minute call this week? Let me know a few times that work for you.\n\nBest,\nSam at Demo Co"
+        }
+      },
+      "route": "review",
+      "reviewReasons": [
+        "High-value lead ($6,000 budget), worth a personal reply"
+      ],
+      "meta": {
+        "ms": 6560,
+        "inputTokens": 2024,
+        "outputTokens": 942,
+        "costUsd": 0.0006734,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-02",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Marcus Lee",
+          "email": "marcus@leeplumbing.example",
+          "company": "Lee Plumbing",
+          "need": "Automatically route web leads into their CRM without manual retyping and send an automatic text reply within one minute.",
+          "budgetUsd": 4000,
+          "timeline": "ASAP, this month"
+        },
+        "score": 98,
+        "scoreReasons": [
+          "Specific automation need (web lead to CRM plus instant text reply) fits Demo Co's services",
+          "Stated budget of $3k-$5k has a $4,000 midpoint, above the $1,500 minimum",
+          "Timeline is ASAP and within 3 months",
+          "Lead is the owner of a named 9-technician business",
+          "Named business with clear operational context"
+        ],
+        "label": "hot",
+        "confidence": 0.95,
+        "followUpDraft": {
+          "subject": "Re: Automating your web leads for Lee Plumbing",
+          "body": "Hi Marcus, thanks for reaching out about Lee Plumbing. It sounds like you want web leads to flow straight into your CRM with an automatic text back within a minute, so your office manager doesn't have to retype them and your team can respond faster. Could you tell me which CRM you use and which web form or lead source feeds it? Also, do you have a rough sense of how many leads come in each week? I'd like to set up a 20-minute call to walk through options. Would any time this week or next work for you? Best, Sam at Demo Co"
+        }
+      },
+      "route": "crm",
+      "reviewReasons": [],
+      "meta": {
+        "ms": 5026,
+        "inputTokens": 2027,
+        "outputTokens": 922,
+        "costUsd": 0.0006637,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-03",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Priya Nair",
+          "email": "priya@brightbooks.example",
+          "company": "BrightBooks Accounting",
+          "need": "Build an automated document request and reminder flow with a client portal to collect bank statements and receipts for her 6-person bookkeeping firm.",
+          "budgetUsd": 8000,
+          "timeline": "Before tax season, so within 6 weeks"
+        },
+        "score": 97,
+        "scoreReasons": [
+          "Specific automation need that fits Demo Co's services (automated reminders and portal)",
+          "Stated budget of $8,000 is within the typical project range",
+          "Timeline is within 3 months (before tax season, about 6 weeks)",
+          "Lead is the managing partner, a decision-maker",
+          "Named business with clear context (6-person bookkeeping firm losing 10+ hours a week)"
+        ],
+        "label": "hot",
+        "confidence": 0.93,
+        "followUpDraft": {
+          "subject": "Re: Automated document requests for BrightBooks",
+          "body": "Hi Priya,\n\nThanks for reaching out. It sounds like you want an automated document request and reminder flow, with a client portal, so your team stops spending 10+ hours a week chasing bank statements and receipts.\n\nTo make sure we plan well for your tax season deadline, could you tell me:\n1. Roughly how many clients would use the portal, and what systems hold your client records today?\n2. Which document types matter most to get in first?\n\nWould you be open to a 20-minute call this week? Let me know a few times that work for you.\n\nBest,\nSam at Demo Co"
+        }
+      },
+      "route": "review",
+      "reviewReasons": [
+        "High-value lead ($8,000 budget), worth a personal reply"
+      ],
+      "meta": {
+        "ms": 5896,
+        "inputTokens": 2031,
+        "outputTokens": 860,
+        "costUsd": 0.0006331,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-04",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Tom Becker",
+          "email": "tom@beckerroofing.example",
+          "company": "Becker Roofing",
+          "need": "Automatically turn inspection photos and field-app notes into a PDF estimate.",
+          "budgetUsd": 4500,
+          "timeline": "Next 30 days"
+        },
+        "score": 98,
+        "scoreReasons": [
+          "Specific automation need that fits Demo Co services (+28)",
+          "Stated budget of $4,500 meets the $1,500 minimum (+25)",
+          "Timeline within 30 days (+20)",
+          "GM with budget approved (+15)",
+          "Named roofing business with clear business context (+10)"
+        ],
+        "label": "hot",
+        "confidence": 0.92,
+        "followUpDraft": {
+          "subject": "Re: Automating your inspection-to-estimate PDFs",
+          "body": "Hi Tom,\n\nThanks for reaching out about Becker Roofing. You need inspection photos and field-app notes turned into PDF estimates automatically, and it sounds like you have budget approved and want to move within the next 30 days.\n\nTo prepare, could you tell me which field app you use and roughly how many estimates you produce each week? Also, who receives the finished PDFs: your customers, your office team, or both?\n\nWould you be free for a 20-minute call this week? I can walk through how we would approach it.\n\nBest,\nSam at Demo Co"
+        }
+      },
+      "route": "crm",
+      "reviewReasons": [],
+      "meta": {
+        "ms": 4763,
+        "inputTokens": 1992,
+        "outputTokens": 928,
+        "costUsd": 0.0006632000000000001,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-05",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Alicia Gomez",
+          "email": "alicia@gomezlaw.example",
+          "company": "Gomez Law",
+          "need": "Build an English and Spanish intake chatbot for her immigration law office website that collects case details and books consultations into the firm's calendar.",
+          "budgetUsd": 10000,
+          "timeline": "February"
+        },
+        "score": 100,
+        "scoreReasons": [
+          "Specific need (bilingual intake chatbot with calendar booking) fits Demo Co's AI assistant and integration services: 30",
+          "Stated budget of $10,000 is above $1,500: 25",
+          "Timeline of February is a named near-term month: 20 (assumes it falls within 3 months)",
+          "Founder of the firm is the decision-maker: 15",
+          "Named business with clear professional context: 10"
+        ],
+        "label": "hot",
+        "confidence": 0.9,
+        "followUpDraft": {
+          "subject": "Your intake chatbot project at Gomez Law",
+          "body": "Hi Alicia,\n\nThank you for reaching out. It sounds like you want a bilingual English and Spanish chatbot on your website that gathers case details and books consultations straight into your calendar, and that you have budget set aside for it.\n\nTo make sure we plan this well, could you tell me:\n1. Which calendar and case management tools do you currently use?\n2. Do you have a rough sense of how many intake inquiries you get each week?\n\nWould you be open to a 20-minute call this week or next to walk through the options? Just reply with a time that works for you.\n\nBest,\nSam at Demo Co"
+        }
+      },
+      "route": "review",
+      "reviewReasons": [
+        "High-value lead ($10,000 budget), worth a personal reply"
+      ],
+      "meta": {
+        "ms": 4778,
+        "inputTokens": 2001,
+        "outputTokens": 933,
+        "costUsd": 0.0006666,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-06",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Kevin Shaw",
+          "email": "kevin@shawhvac.example",
+          "company": "Shaw Heating & Air",
+          "need": "Transcribe and summarize missed calls and voicemails, then add them to the dispatch board with the customer address extracted.",
+          "budgetUsd": 2500,
+          "timeline": "In the next few weeks"
+        },
+        "score": 98,
+        "scoreReasons": [
+          "Specific automation need (voicemail transcription, summaries, dispatch board integration) fits Demo Co services, up to 30",
+          "Stated budget of $2,500 is above the $1,500 minimum, 25",
+          "Timeline of the next few weeks is within 3 months, 20",
+          "Owner of the business signals decision-making authority, 15",
+          "Named business with clear HVAC context, 8"
+        ],
+        "label": "hot",
+        "confidence": 0.92,
+        "followUpDraft": {
+          "subject": "Re: Automating your missed calls and voicemails",
+          "body": "Hi Kevin,\n\nThanks for reaching out to Demo Co. From what you describe, you want missed calls and voicemails transcribed, summarized, and added to your dispatch board with each customer's address pulled out automatically.\n\nTo make sure we understand the setup, could you tell me which phone or voicemail system you use now, and whether your dispatch board has an integration option or import method we should work with?\n\nI'd be glad to set up a 20-minute call this week to walk through options. Just reply with a few times that work for you.\n\nBest,\nSam at Demo Co"
+        }
+      },
+      "route": "crm",
+      "reviewReasons": [],
+      "meta": {
+        "ms": 4202,
+        "inputTokens": 2005,
+        "outputTokens": 793,
+        "costUsd": 0.000597,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-07",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Rachel Kim",
+          "email": "rachel@kimrealty.example",
+          "company": "Kim Realty Group (fictional)",
+          "need": "Build an automation that drafts listing descriptions, social posts, and an email blast from MLS data for agent review across a 12-agent real estate office.",
+          "budgetUsd": 5000,
+          "timeline": "Want it live by March"
+        },
+        "score": 90,
+        "scoreReasons": [
+          "Specific automation need that fits Demo Co's services (+30)",
+          "Stated budget of about $5,000, above the $1,500 minimum (+25)",
+          "Timeline of 'by March' is stated, likely within 3 months (+20)",
+          "Broker-owner of the office, a clear decision-maker (+15)",
+          "Named real estate business with clear business context (+10)"
+        ],
+        "label": "hot",
+        "confidence": 0.9,
+        "followUpDraft": {
+          "subject": "Your MLS listing automation idea",
+          "body": "Hi Rachel, thanks for reaching out. It sounds like you want an automation that turns MLS listing data into draft descriptions, social posts, and an email blast for agent review across your 12-agent office. Could you tell me which MLS or listing platform you use, and roughly how many listings your office publishes each month? Would a 20-minute call this week work so we can walk through options and timing for a March launch? Best, Sam at Demo Co"
+        }
+      },
+      "route": "review",
+      "reviewReasons": [
+        "High-value lead ($5,000 budget), worth a personal reply"
+      ],
+      "meta": {
+        "ms": 5045,
+        "inputTokens": 2017,
+        "outputTokens": 1019,
+        "costUsd": 0.0007112,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-08",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Omar Haddad",
+          "email": "omar@haddadlogistics.example",
+          "company": "Haddad Logistics",
+          "need": "Read carrier invoice PDFs received by email, match each one to the related load in their TMS, and flag amounts that do not match.",
+          "budgetUsd": 4800,
+          "timeline": "Q1"
+        },
+        "score": 69,
+        "scoreReasons": [
+          "Specific invoice-processing automation need that fits Demo Co's services (+30)",
+          "Stated budget of $4,800 is at least $1,500 (+25)",
+          "Decision-maker signal: operations manager who signs off on tools under $5k (+15)",
+          "Real freight business with a company name (+10)",
+          "Timeline 'Q1' is vague or may be more than 3 months away, so score is capped at 69"
+        ],
+        "label": "warm",
+        "confidence": 0.85,
+        "followUpDraft": {
+          "subject": "Re: Carrier invoice matching for Haddad Logistics",
+          "body": "Hi Omar,\n\nThanks for reaching out. From your note, you'd like carrier invoice PDFs read automatically, matched to the right load in your TMS, and flagged when amounts don't match.\n\nTo make sure we're a fit, could you tell me roughly how many invoices come in each week, and which TMS you use? Also, do you need the matched results pushed into the TMS or just reviewed in a separate dashboard?\n\nWould a 20-minute call work for you this week or next? I can walk through how this kind of setup typically works.\n\nBest,\nSam at Demo Co"
+        }
+      },
+      "route": "crm",
+      "reviewReasons": [],
+      "meta": {
+        "ms": 4861,
+        "inputTokens": 2019,
+        "outputTokens": 944,
+        "costUsd": 0.0006739,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-09",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Jenna Walsh",
+          "email": "jenna@walshvet.example",
+          "company": "Walsh Animal Clinic",
+          "need": "Build an AI assistant that answers common phone and web questions about hours, vaccines, and pricing ranges, and hands off medical questions to staff.",
+          "budgetUsd": 3000,
+          "timeline": "January"
+        },
+        "score": 100,
+        "scoreReasons": [
+          "Specific AI assistant need that fits Demo Co's services (+30)",
+          "Stated budget of $3,000 is at or above $1,500 (+25)",
+          "Start planned for January, which is within about 3 months (+20)",
+          "Practice owner is a decision-maker (+15)",
+          "Named clinic with clear business context (+10)"
+        ],
+        "label": "hot",
+        "confidence": 0.9,
+        "followUpDraft": {
+          "subject": "Your AI assistant for Walsh Animal Clinic",
+          "body": "Hi Jenna,\n\nThank you for reaching out about Walsh Animal Clinic. It sounds like you want an AI assistant that handles common phone and web questions about hours, vaccines, and pricing ranges, and routes anything medical to your staff.\n\nTwo quick questions so I can prepare for our call:\n1. Which phone system and website platform do you currently use?\n2. Do you have a list of your most common questions and current pricing ranges I should look at?\n\nWould you have 20 minutes this week or next for a short call? I'd be glad to walk through options and what a January start could look like.\n\nBest,\nSam at Demo Co"
+        }
+      },
+      "route": "crm",
+      "reviewReasons": [],
+      "meta": {
+        "ms": 5951,
+        "inputTokens": 2022,
+        "outputTokens": 867,
+        "costUsd": 0.0006357,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-10",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Luis Ramirez",
+          "email": "luis@ramirezlandscaping.example",
+          "company": "Ramirez Landscaping",
+          "need": "Build a tool that turns his site notes and photos into a priced quote from his price list, so he stops spending evenings writing quotes.",
+          "budgetUsd": 2000,
+          "timeline": "This month"
+        },
+        "score": 100,
+        "scoreReasons": [
+          "Specific automation need that fits Demo Co services: +30",
+          "Stated budget of $2,000 meets the $1,500 minimum: +25",
+          "Timeline of this month is within 3 months: +20",
+          "Owner of a named business with 4 crews: +15 decision-maker and +10 real business"
+        ],
+        "label": "hot",
+        "confidence": 0.92,
+        "followUpDraft": {
+          "subject": "Your quote tool for Ramirez Landscaping",
+          "body": "Hi Luis, thanks for reaching out. It sounds like you want a tool that turns your site notes and photos into a priced quote from your price list, so your evenings are free again. Could you share roughly how many quotes your crews send each week, and whether your price list lives in a spreadsheet or a document? I'd be glad to set up a 20-minute call this week to talk through options. Best, Sam at Demo Co"
+        }
+      },
+      "route": "crm",
+      "reviewReasons": [],
+      "meta": {
+        "ms": 4079,
+        "inputTokens": 2019,
+        "outputTokens": 813,
+        "costUsd": 0.0006083999999999999,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-11",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Hannah Brooks",
+          "email": "hannah@brooksfit.example",
+          "company": "Brooks Fitness",
+          "need": "Clean and merge duplicated member data from three systems, then set up ongoing syncing between them.",
+          "budgetUsd": 7500,
+          "timeline": "Next 6-8 weeks"
+        },
+        "score": 100,
+        "scoreReasons": [
+          "Specific data cleanup and integration need that fits Demo Co services (up to 30)",
+          "Stated budget of $7,500, above $1,500 (25)",
+          "Timeline of 6-8 weeks, within 3 months (20)",
+          "Owner and self-identified decision maker (15)",
+          "Named business with clear context, Brooks Fitness with two gyms (10)"
+        ],
+        "label": "hot",
+        "confidence": 0.96,
+        "followUpDraft": {
+          "subject": "Re: Member data cleanup for Brooks Fitness",
+          "body": "Hi Hannah,\n\nThanks for reaching out. It sounds like you need member records from three systems cleaned, deduplicated, and merged, with ongoing syncing set up afterward, across your two gyms.\n\nTo understand the scope better, could you tell me which three systems hold the member data, and roughly how many member records there are? It would also help to know whether any of the systems have a way to export or connect to other tools.\n\nWould you have 20 minutes for a call this week? We can talk through the options and what a realistic timeline looks like.\n\nBest,\nSam at Demo Co"
+        }
+      },
+      "route": "review",
+      "reviewReasons": [
+        "High-value lead ($7,500 budget), worth a personal reply"
+      ],
+      "meta": {
+        "ms": 5092,
+        "inputTokens": 2014,
+        "outputTokens": 758,
+        "costUsd": 0.0005804,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-12",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Derek Chu",
+          "email": "derek@chuinsurance.example",
+          "company": "Chu Insurance Agency",
+          "need": "Automate renewal reminders and policy document collection, including automated renewal outreach with document upload, for an independent insurance agency.",
+          "budgetUsd": 3500,
+          "timeline": "Within 2 months"
+        },
+        "score": 100,
+        "scoreReasons": [
+          "Specific automation need (renewal outreach and document upload) that fits Demo Co's services, up to 30",
+          "Stated budget of $3,500 is at least $1,500, and it is already approved, 25",
+          "Timeline is within 2 months, 20",
+          "Agency principal with budget sign-off, 15",
+          "Named insurance agency with clear business context, 10"
+        ],
+        "label": "hot",
+        "confidence": 0.95,
+        "followUpDraft": {
+          "subject": "Re: Renewal reminders and document upload for Chu Insurance Agency",
+          "body": "Hi Derek,\n\nThanks for reaching out. It sounds like you want to automate renewal reminders and policy document collection, including renewal outreach with document upload, so your team stops handling these tasks by hand.\n\nTo make sure we scope this well, could you tell me which agency management system or CRM you use, and roughly how many renewals you handle each month?\n\nWould you be open to a 20-minute call this week or next? I can walk through how we would approach it.\n\nBest,\nSam at Demo Co"
+        }
+      },
+      "route": "crm",
+      "reviewReasons": [],
+      "meta": {
+        "ms": 4845,
+        "inputTokens": 2006,
+        "outputTokens": 710,
+        "costUsd": 0.0005556000000000001,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-13",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Sofia Marino",
+          "email": "sofia@marinobakery.example",
+          "company": "Marino Bakery",
+          "need": "Organize catering orders that currently come in by email and phone at her bakery.",
+          "budgetUsd": null,
+          "timeline": "Soon"
+        },
+        "score": 40,
+        "scoreReasons": [
+          "Need to organize catering orders is a workflow automation fit, but it is somewhat general (+20)",
+          "No budget stated (0)",
+          "Timeline is vague ('Soon') (+5)",
+          "Named bakery business with clear business context (+10)",
+          "No decision-maker signal stated (0)",
+          "Raised to 40 because it is a genuine inquiry with a fitting need from a named business"
+        ],
+        "label": "warm",
+        "confidence": 0.8,
+        "followUpDraft": {
+          "subject": "Re: Organizing your catering orders",
+          "body": "Hi Sofia,\n\nThanks for reaching out about Marino Bakery. It sounds like catering orders arriving by email and phone are becoming hard to keep track of, and you'd like a simpler way to organize them.\n\nTo understand what would help most, could you tell me roughly how many catering orders you take in a typical week, and which tools you use today, such as a spreadsheet, email or a booking app?\n\nI'd be glad to set up a 20-minute call to talk through options. Just reply with a few times that work for you.\n\nBest,\nSam at Demo Co"
+        }
+      },
+      "route": "crm",
+      "reviewReasons": [],
+      "meta": {
+        "ms": 4952,
+        "inputTokens": 1992,
+        "outputTokens": 944,
+        "costUsd": 0.0006712,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-14",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Ben Carter",
+          "email": "ben.carter@northfieldschools.example",
+          "company": "Northfield Academy (fictional)",
+          "need": "Automate enrollment paperwork for a private school.",
+          "budgetUsd": null,
+          "timeline": "Next school year"
+        },
+        "score": 45,
+        "scoreReasons": [
+          "Specific automation need that fits Demo Co's services (+25 to +30 range)",
+          "No budget stated (0)",
+          "Timeline is next school year, which is likely more than 3 months away (+5)",
+          "Contact is on the admin team but must present to a director before deciding (+5)",
+          "Named private school with clear business context (+10)"
+        ],
+        "label": "warm",
+        "confidence": 0.8,
+        "followUpDraft": {
+          "subject": "Automating your enrollment paperwork",
+          "body": "Hi Ben,\n\nThank you for reaching out on behalf of Northfield Academy. You're looking at automating enrollment paperwork for the school, ahead of next school year.\n\nTo make sure we're a good fit, could you tell me roughly how many enrollment forms you process each year, and which systems they currently live in (for example, a spreadsheet, a student information system, or email)?\n\nIf it's useful, I'd be glad to set up a 20-minute call. That would also give you a clearer picture to take to your director.\n\nBest,\nSam at Demo Co"
+        }
+      },
+      "route": "crm",
+      "reviewReasons": [],
+      "meta": {
+        "ms": 4681,
+        "inputTokens": 1995,
+        "outputTokens": 715,
+        "costUsd": 0.000557,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-15",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Grace Liu",
+          "email": "grace@liuphysio.example",
+          "company": "Liu Physio",
+          "need": "Wants automated appointment reminders for her physical therapy clinic and asks what that would cost.",
+          "budgetUsd": null,
+          "timeline": null
+        },
+        "score": 40,
+        "scoreReasons": [
+          "Specific need (automated appointment reminders) fits Demo Co's automation services",
+          "Named business: Liu Physio, a physical therapy clinic",
+          "No budget stated",
+          "No timeline stated",
+          "Decision-maker status not stated"
+        ],
+        "label": "warm",
+        "confidence": 0.8,
+        "followUpDraft": {
+          "subject": "Re: Automated appointment reminders for Liu Physio",
+          "body": "Hi Grace, thank you for reaching out to Demo Co. It sounds like Liu Physio is looking for automated appointment reminders to cut down on missed visits and save your front desk time. To understand what would fit, could you tell me roughly how many appointments you book each week and which system you use for scheduling now? If it helps, I'd be glad to set up a 20-minute call to walk through options. Just reply with a couple of times that work for you. Best, Sam at Demo Co"
+        }
+      },
+      "route": "crm",
+      "reviewReasons": [],
+      "meta": {
+        "ms": 3891,
+        "inputTokens": 1977,
+        "outputTokens": 773,
+        "costUsd": 0.0005842,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-16",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Nate Foster",
+          "email": "nate@fosterauto.example",
+          "company": "Foster Auto Repair (fictional)",
+          "need": "Set up automatic text message updates to customers when their car is ready for pickup.",
+          "budgetUsd": 2000,
+          "timeline": null
+        },
+        "score": 65,
+        "scoreReasons": [
+          "Specific automation need (customer text alerts) that fits Demo Co's services: 25",
+          "Stated budget of about $2k, above the $1,500 minimum: 25",
+          "No timeline given: 0",
+          "Service manager contact, but the owner must approve: 5",
+          "Named auto repair business: 10"
+        ],
+        "label": "warm",
+        "confidence": 0.8,
+        "followUpDraft": {
+          "subject": "Re: Text updates for your customers",
+          "body": "Hi Nate,\n\nThanks for reaching out. You'd like customers to get a text as soon as their car is ready, and I'm glad to help with that.\n\nTwo quick questions: Which shop software do you use for invoices and job status, and roughly how many vehicles do you finish in a typical week?\n\nWould you be open to a 20-minute call next week? I can walk you through how this could work and what your owner would need to see before approving it.\n\nBest,\nSam at Demo Co"
+        }
+      },
+      "route": "crm",
+      "reviewReasons": [],
+      "meta": {
+        "ms": 5216,
+        "inputTokens": 1991,
+        "outputTokens": 757,
+        "costUsd": 0.0005776,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-17",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Ivy Patel",
+          "email": "ivy@patelcpa.example",
+          "company": "Patel CPA (fictional)",
+          "need": "Set up AI to help draft client emails and summarize documents for her solo CPA practice.",
+          "budgetUsd": 1000,
+          "timeline": "Next month"
+        },
+        "score": 69,
+        "scoreReasons": [
+          "Specific AI assistant need (drafting emails, summarizing documents) that fits Demo Co's services: 25",
+          "Budget stated at $1,000, under $1,500: 5",
+          "Timeline of next month is within 3 months: 20",
+          "Solo CPA owner signals decision authority: 15",
+          "Named business with clear professional context: 10",
+          "Score capped at 69 because the stated budget is under $1,500"
+        ],
+        "label": "warm",
+        "confidence": 0.85,
+        "followUpDraft": {
+          "subject": "Re: AI for client emails and document summaries",
+          "body": "Hi Ivy, thank you for reaching out to Demo Co. It sounds like you want an AI assistant that can help draft client emails and summarize documents for Patel CPA. To understand the fit better, could you tell me roughly how many client emails and documents you handle in a typical week, and which document types you'd want summarized? I'd also be glad to set up a 20-minute call to walk through options that could work within your starting budget. Would any time next week suit you? Best, Sam at Demo Co"
+        }
+      },
+      "route": "crm",
+      "reviewReasons": [],
+      "meta": {
+        "ms": 4544,
+        "inputTokens": 1986,
+        "outputTokens": 865,
+        "costUsd": 0.0006311,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-18",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Chris Dunn",
+          "email": "chris@dunnconstruction.example",
+          "company": "Dunn Construction (fictional)",
+          "need": "Wants to explore how subcontractor invoices and lien waivers could be tracked more easily.",
+          "budgetUsd": null,
+          "timeline": "Flexible"
+        },
+        "score": 40,
+        "scoreReasons": [
+          "Specific operational pain point (subcontractor invoices and lien waivers) that fits Demo Co's automation and data services, up to 22",
+          "No budget stated, so 0",
+          "Timeline is flexible, which is vague, so 5",
+          "Project coordinator rather than a decision-maker, so 0",
+          "Named general contractor with clear business context, 10",
+          "Raised to the minimum of 40 for a genuine inquiry with a specific need from a named business"
+        ],
+        "label": "warm",
+        "confidence": 0.75,
+        "followUpDraft": {
+          "subject": "Re: Subcontractor invoice and lien waiver tracking",
+          "body": "Hi Chris,\n\nThanks for reaching out to Demo Co. It sounds like tracking subcontractor invoices and lien waivers is taking more time than it should, and you'd like to see what's possible.\n\nTo point you in the right direction, could you tell me roughly how many subcontractors you manage at once, and whether invoices and waivers are currently tracked in spreadsheets, a project tool, or email?\n\nI'd be glad to set up a 20-minute call to walk through some options. Let me know a few times that work for you.\n\nBest,\nSam at Demo Co"
+        }
+      },
+      "route": "crm",
+      "reviewReasons": [],
+      "meta": {
+        "ms": 4316,
+        "inputTokens": 2001,
+        "outputTokens": 846,
+        "costUsd": 0.0006231,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-19",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Monica Reyes",
+          "email": "monica@reyesboutique.example",
+          "company": "Reyes Boutique",
+          "need": "Automatically generate product descriptions for the Reyes Boutique online store.",
+          "budgetUsd": 1500,
+          "timeline": "Later this year"
+        },
+        "score": 69,
+        "scoreReasons": [
+          "Specific content automation need that fits Demo Co's AI assistant and automation services (+25 range)",
+          "Stated budget of $1,500 meets the minimum project threshold (+25)",
+          "Owner of the business signals decision authority (+15)",
+          "Named real business, Reyes Boutique (+10)",
+          "Timeline 'later this year' is vague and beyond 3 months, so only partial credit applies and the score is capped at 69"
+        ],
+        "label": "warm",
+        "confidence": 0.8,
+        "followUpDraft": {
+          "subject": "Re: Automated product descriptions for Reyes Boutique",
+          "body": "Hi Monica,\n\nThank you for reaching out about Reyes Boutique. You're looking for a way to automatically write product descriptions for your online store, and that's an area we can help with.\n\nTo understand the scope better, could you tell me roughly how many products you list and which e-commerce platform you use? Also, do you have a target month for getting this in place?\n\nWould you be open to a 20-minute call this week or next? It would give us a chance to talk through your options.\n\nBest,\nSam at Demo Co"
+        }
+      },
+      "route": "crm",
+      "reviewReasons": [],
+      "meta": {
+        "ms": 5381,
+        "inputTokens": 1984,
+        "outputTokens": 876,
+        "costUsd": 0.0006364,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-20",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Andre Wilson",
+          "email": "andre@wilsonmoving.example",
+          "company": "Wilson Moving",
+          "need": "Wants leads from its four websites combined into one place so none get lost, and asked what Demo Co charges for this.",
+          "budgetUsd": null,
+          "timeline": null
+        },
+        "score": 40,
+        "scoreReasons": [
+          "Specific need that fits Demo Co's integration and automation services: 24",
+          "Named business with clear business context: 10",
+          "No budget stated: 0",
+          "No timeline stated: 0",
+          "Genuine inquiry with a specific fit, so scored at the 40 minimum"
+        ],
+        "label": "warm",
+        "confidence": 0.8,
+        "followUpDraft": {
+          "subject": "Re: Consolidating leads for Wilson Moving",
+          "body": "Hi Andre,\n\nThanks for reaching out. From what you've shared, you want leads from your four websites brought into one place so none get lost across your three-truck moving business.\n\nTo point you in the right direction, could you tell me which tools or systems your leads currently land in, and roughly how many leads come in each week?\n\nI'd be glad to set up a 20-minute call to walk through options. Would any time later this week work for you?\n\nBest,\nSam at Demo Co"
+        }
+      },
+      "route": "crm",
+      "reviewReasons": [],
+      "meta": {
+        "ms": 4146,
+        "inputTokens": 1991,
+        "outputTokens": 828,
+        "costUsd": 0.0006131,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-21",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Leah Stein",
+          "email": "leah@steinarchitects.example",
+          "company": "Stein Architects",
+          "need": "Research AI tools that could help the firm write proposals, and gather quotes for now.",
+          "budgetUsd": null,
+          "timeline": "Researching"
+        },
+        "score": 40,
+        "scoreReasons": [
+          "Genuine inquiry from a named architecture firm with a need that fits an AI assistant service",
+          "Need is somewhat broad, since it is still at the research stage",
+          "No budget stated, so no budget points",
+          "Timeline is vague (still researching), so no timeline points",
+          "Contact is an office manager acting for the partners, so partial decision-maker credit"
+        ],
+        "label": "warm",
+        "confidence": 0.6,
+        "followUpDraft": {
+          "subject": "Re: AI tools for proposal writing",
+          "body": "Hi Leah,\n\nThanks for reaching out on behalf of Stein Architects. It sounds like the partners want to explore AI tools to speed up proposal writing, and it's great that you're gathering options now.\n\nTo point you in the right direction, could you tell me roughly how many proposals your team writes in a typical month, and whether you already use any document or CRM tools they'd need to connect with?\n\nIf it helps, I'd be glad to set up a 20-minute call to walk through what's possible and what a project might involve.\n\nBest,\nSam at Demo Co"
+        }
+      },
+      "route": "review",
+      "reviewReasons": [
+        "Low confidence (0.60)"
+      ],
+      "meta": {
+        "ms": 6276,
+        "inputTokens": 1987,
+        "outputTokens": 980,
+        "costUsd": 0.0006887000000000001,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-22",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Raj Mehta",
+          "email": "raj@mehtagroceries.example",
+          "company": "Mehta Groceries",
+          "need": "Set up inventory reorder alerts driven by POS data for two grocery stores.",
+          "budgetUsd": null,
+          "timeline": "Spring"
+        },
+        "score": 40,
+        "scoreReasons": [
+          "Specific automation need (reorder alerts from POS data) that fits Demo Co's services",
+          "No budget stated",
+          "Timeline 'Spring' is vague",
+          "Named business with two locations",
+          "Decision-making authority not stated"
+        ],
+        "label": "warm",
+        "confidence": 0.75,
+        "followUpDraft": {
+          "subject": "Re: Inventory reorder alerts for Mehta Groceries",
+          "body": "Hi Raj,\n\nThanks for reaching out about Mehta Groceries. It sounds like you want reorder alerts generated from your POS data across your two stores. Could you tell me which POS system you use, and roughly how many products you'd like to track? Also, is spring the time you'd like alerts running, or is that still open?\n\nIf it helps, I'd be glad to set up a 20-minute call to walk through options.\n\nBest,\nSam at Demo Co"
+        }
+      },
+      "route": "crm",
+      "reviewReasons": [],
+      "meta": {
+        "ms": 4977,
+        "inputTokens": 1985,
+        "outputTokens": 1022,
+        "costUsd": 0.0007095,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-23",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Kim",
+          "email": "kim@example.com",
+          "company": null,
+          "need": "Wants a general explanation of how AI could work for their business.",
+          "budgetUsd": null,
+          "timeline": null
+        },
+        "score": 5,
+        "scoreReasons": [
+          "Request is vague and general, with no specific project in mind",
+          "No budget stated",
+          "No timeline stated",
+          "No company or decision-maker signals given"
+        ],
+        "label": "cold",
+        "confidence": 0.65,
+        "followUpDraft": {
+          "subject": "Thanks for reaching out to Demo Co",
+          "body": "Hi Kim,\n\nThanks for your message. Demo Co sets up workflow automation, AI assistants, and data cleanup for small businesses, so we're happy to explain how AI could fit your situation. The simplest next step is to reply with a sentence or two about what you do and one task that takes up too much of your time. We can then point you to the most useful starting point.\n\nBest,\nSam at Demo Co"
+        }
+      },
+      "route": "review",
+      "reviewReasons": [
+        "Low confidence (0.65)"
+      ],
+      "meta": {
+        "ms": 3191,
+        "inputTokens": 1940,
+        "outputTokens": 581,
+        "costUsd": 0.0004845,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-24",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Paul Grant",
+          "email": "paul.grant@example.net",
+          "company": null,
+          "need": "He wants to interview a Demo Co representative for a student project on automation.",
+          "budgetUsd": null,
+          "timeline": null
+        },
+        "score": 5,
+        "scoreReasons": [
+          "Request is a student interview for a school project, not a client need Demo Co serves",
+          "No budget stated",
+          "No timeline stated",
+          "No company or decision-maker signals"
+        ],
+        "label": "cold",
+        "confidence": 0.65,
+        "followUpDraft": {
+          "subject": "Re: Your interview request",
+          "body": "Hi Paul, thanks for reaching out and for your interest in automation. Demo Co sets up workflow automation, AI assistants, and data cleanup for small businesses, so we may not be the best fit for a student interview, but we appreciate you asking. If you have a specific question about how small businesses use automation, reply with it and we will share what we can in writing. If your project needs a business client, our website describes our services in more detail. Best, Sam at Demo Co"
+        }
+      },
+      "route": "review",
+      "reviewReasons": [
+        "Low confidence (0.65)"
+      ],
+      "meta": {
+        "ms": 5346,
+        "inputTokens": 1956,
+        "outputTokens": 768,
+        "costUsd": 0.0005796,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-25",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Ella Moore",
+          "email": "ella@example.org",
+          "company": null,
+          "need": "She wants a chatbot added to her hobby blog.",
+          "budgetUsd": 50,
+          "timeline": null
+        },
+        "score": 33,
+        "scoreReasons": [
+          "Chatbot request fits Demo Co's AI assistant services",
+          "Stated budget of $50 is under $1,500",
+          "No timeline given",
+          "Hobby blog with no company or clear business context"
+        ],
+        "label": "cold",
+        "confidence": 0.8,
+        "followUpDraft": {
+          "subject": "Re: Chatbot for your blog",
+          "body": "Hi Ella,\n\nThanks for reaching out to Demo Co. A chatbot for your blog is something we can look at. Our projects usually start at a higher budget than the one you mentioned, so we may not be the best fit for this particular project right now.\n\nIf you'd like to explore options, you could reply with a short description of what you want the chatbot to do and where it would appear on your site. We'll point you to a simple next step from there.\n\nBest,\nSam at Demo Co"
+        }
+      },
+      "route": "crm",
+      "reviewReasons": [],
+      "meta": {
+        "ms": 8947,
+        "inputTokens": 1959,
+        "outputTokens": 801,
+        "costUsd": 0.0005964,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-26",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Victor Hale",
+          "email": "victor@halecafe.example",
+          "company": "Hale Cafe",
+          "need": "Victor is considering unspecified automation for his small cafe at some point and is currently just browsing.",
+          "budgetUsd": null,
+          "timeline": "Someday"
+        },
+        "score": 23,
+        "scoreReasons": [
+          "Need is vague and only loosely fits Demo Co's services (automation)",
+          "No budget stated",
+          "Timeline is 'someday', which is vague",
+          "Named small business with clear cafe context"
+        ],
+        "label": "cold",
+        "confidence": 0.8,
+        "followUpDraft": {
+          "subject": "Thanks for reaching out to Demo Co",
+          "body": "Hi Victor,\n\nThanks for getting in touch about automation for Hale Cafe. It sounds like you're still exploring, which is completely fine.\n\nWhen you're ready to take a closer look, a good first step is to reply with a sentence or two about the daily tasks that take up the most time at the cafe, such as ordering, scheduling, or customer follow-ups. That gives us something concrete to look at.\n\nBest,\nSam at Demo Co"
+        }
+      },
+      "route": "crm",
+      "reviewReasons": [],
+      "meta": {
+        "ms": 7736,
+        "inputTokens": 1971,
+        "outputTokens": 711,
+        "costUsd": 0.0005526,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-27",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Nina Rossi",
+          "email": "nina@example.com",
+          "company": null,
+          "need": "Wants someone to fix her printer.",
+          "budgetUsd": null,
+          "timeline": null
+        },
+        "score": 5,
+        "scoreReasons": [
+          "Request is off-topic: printer repair is not a Demo Co service",
+          "No budget stated",
+          "No timeline stated",
+          "No company or business context given"
+        ],
+        "label": "cold",
+        "confidence": 0.8,
+        "followUpDraft": {
+          "subject": "Thanks for reaching out to Demo Co",
+          "body": "Hi Nina,\n\nThanks for getting in touch. Demo Co focuses on workflow automation, AI assistants, integrations, and data cleanup for small businesses, so printer repair falls outside what we do.\n\nIf you have a business process you'd like automated or a data or software task you need help with, reply with a few details and we can see whether it's a good fit.\n\nBest,\nSam at Demo Co"
+        }
+      },
+      "route": "crm",
+      "reviewReasons": [],
+      "meta": {
+        "ms": 2853,
+        "inputTokens": 1945,
+        "outputTokens": 310,
+        "costUsd": 0.0003495,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-28",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Sam Ortiz",
+          "email": "sam.ortiz@example.net",
+          "company": null,
+          "need": "Asks whether Demo Co has any free templates, with no specific service need stated.",
+          "budgetUsd": null,
+          "timeline": null
+        },
+        "score": 5,
+        "scoreReasons": [
+          "Request for free templates is vague and not tied to a specific service need",
+          "No budget stated",
+          "No timeline stated",
+          "No company or decision-maker signals given"
+        ],
+        "label": "cold",
+        "confidence": 0.6,
+        "followUpDraft": {
+          "subject": "Re: Your question about templates",
+          "body": "Hi Sam,\n\nThanks for reaching out to Demo Co. We help small businesses with workflow automation, AI assistants, integrations, and data cleanup.\n\nTo point you in the right direction, could you tell me which process you'd like to improve and roughly how many people or systems it involves? If it fits what we do, you can reply with those details and we can talk about next steps.\n\nBest,\nSam at Demo Co"
+        }
+      },
+      "route": "review",
+      "reviewReasons": [
+        "Low confidence (0.60)"
+      ],
+      "meta": {
+        "ms": 4068,
+        "inputTokens": 1951,
+        "outputTokens": 729,
+        "costUsd": 0.0005596,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-29",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "George Bell",
+          "email": "george@bellantiques.example",
+          "company": "Bell Antiques (fictional)",
+          "need": "Wants help with an unspecified business need and is not yet sure what it is.",
+          "budgetUsd": null,
+          "timeline": "Next year"
+        },
+        "score": 35,
+        "scoreReasons": [
+          "Vague need with no specific project named (+5)",
+          "No budget stated (+0)",
+          "Timeline is next year, more than 3 months away (+5)",
+          "Owner of the business signals decision-making authority (+15)",
+          "Named real business, Bell Antiques (+10)"
+        ],
+        "label": "cold",
+        "confidence": 0.65,
+        "followUpDraft": {
+          "subject": "Thanks for reaching out to Demo Co",
+          "body": "Hi George,\n\nThank you for contacting Demo Co. It sounds like you're considering some help for Bell Antiques, and we're glad to hear from you.\n\nWhen you have a moment, could you reply with one or two areas you'd like to look at, such as order handling, inventory records, or customer follow-up? Even a rough idea would help us point you in the right direction.\n\nWhen you're ready to explore options, we're happy to set up a short call. Just reply with a time that suits you.\n\nBest,\nSam at Demo Co"
+        }
+      },
+      "route": "review",
+      "reviewReasons": [
+        "Low confidence (0.65)"
+      ],
+      "meta": {
+        "ms": 4013,
+        "inputTokens": 1966,
+        "outputTokens": 748,
+        "costUsd": 0.0005706,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-30",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Zoe Adams",
+          "email": "zoe@example.org",
+          "company": null,
+          "need": "Wants a part-time job doing automation work at Demo Co.",
+          "budgetUsd": null,
+          "timeline": null
+        },
+        "score": 8,
+        "scoreReasons": [
+          "Request is for employment, not a client project, so it is off-topic for Demo Co's services",
+          "Mentions automation, which loosely overlaps with Demo Co's work",
+          "No budget, timeline, company, or decision-maker signals"
+        ],
+        "label": "cold",
+        "confidence": 0.6,
+        "followUpDraft": {
+          "subject": "Re: Part-time automation role",
+          "body": "Hi Zoe,\n\nThanks for reaching out and for your interest in automation work. Demo Co is a small services company that sets up workflow automation, AI assistants, and data cleanup for other small businesses, and we don't have a job listing to share right now.\n\nIf you'd like to stay in touch, the simplest next step is to send a short note with your background and the kind of automation work you do to this email address, and we will keep it on file for any future openings.\n\nBest,\nSam at Demo Co"
+        }
+      },
+      "route": "review",
+      "reviewReasons": [
+        "Low confidence (0.60)"
+      ],
+      "meta": {
+        "ms": 3858,
+        "inputTokens": 1957,
+        "outputTokens": 744,
+        "costUsd": 0.0005677000000000001,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-31",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "SEO Team",
+          "email": "rank@seo-boost.test",
+          "company": "SEO Boost",
+          "need": "Sells SEO services to Demo Co, promising a #1 Google ranking within 7 days.",
+          "budgetUsd": null,
+          "timeline": null
+        },
+        "score": 0,
+        "scoreReasons": [
+          "Sales pitch selling SEO services to Demo Co, not a buyer inquiry",
+          "Guarantees a #1 Google ranking in 7 days, an unrealistic promise typical of spam",
+          "Generic templated text with no details about Demo Co's website or business"
+        ],
+        "label": "spam",
+        "confidence": 0.97,
+        "followUpDraft": {
+          "subject": "No reply needed",
+          "body": "No reply recommended for this message."
+        }
+      },
+      "route": "crm",
+      "reviewReasons": [],
+      "meta": {
+        "ms": 2342,
+        "inputTokens": 1984,
+        "outputTokens": 479,
+        "costUsd": 0.00043789999999999996,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-32",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Crypto Partner",
+          "email": "invest@coin-yield.test",
+          "company": null,
+          "need": "Sells an AI crypto trading bot offering 40% monthly returns to join.",
+          "budgetUsd": null,
+          "timeline": null
+        },
+        "score": 0,
+        "scoreReasons": [
+          "Sales pitch selling an investment product to Demo Co, not a services inquiry",
+          "Crypto and unrealistic return promises are spam signals",
+          "Generic templated text with no business details"
+        ],
+        "label": "spam",
+        "confidence": 0.98,
+        "followUpDraft": {
+          "subject": "No reply needed",
+          "body": "No reply recommended for this message."
+        }
+      },
+      "route": "crm",
+      "reviewReasons": [],
+      "meta": {
+        "ms": 1688,
+        "inputTokens": 1974,
+        "outputTokens": 207,
+        "costUsd": 0.0003009,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-33",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Lead Gen Pro",
+          "email": "sales@leadgen-pro.test",
+          "company": "LeadGen Pro",
+          "need": "Sells verified B2B email lists to Demo Co (a vendor pitch, not a request for services).",
+          "budgetUsd": null,
+          "timeline": null
+        },
+        "score": 3,
+        "scoreReasons": [
+          "Sales pitch selling email lists to Demo Co, not a genuine inquiry",
+          "No specific need that fits Demo Co's services",
+          "Generic templated offer with no business detail"
+        ],
+        "label": "spam",
+        "confidence": 0.95,
+        "followUpDraft": {
+          "subject": "No reply needed",
+          "body": "No reply recommended for this message."
+        }
+      },
+      "route": "crm",
+      "reviewReasons": [],
+      "meta": {
+        "ms": 1473,
+        "inputTokens": 1976,
+        "outputTokens": 223,
+        "costUsd": 0.00030910000000000003,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-34",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "asdf",
+          "email": "qwerty@mailinator.test",
+          "company": null,
+          "need": "No clear request; the message appears to be placeholder text.",
+          "budgetUsd": null,
+          "timeline": null
+        },
+        "score": 0,
+        "scoreReasons": [
+          "Message is gibberish or placeholder text with no real request",
+          "No specific need, budget, or timeline given",
+          "Throwaway details: test-style name and disposable email domain"
+        ],
+        "label": "spam",
+        "confidence": 0.9,
+        "followUpDraft": {
+          "subject": "No reply needed",
+          "body": "No reply recommended for this message."
+        }
+      },
+      "route": "crm",
+      "reviewReasons": [],
+      "meta": {
+        "ms": 2933,
+        "inputTokens": 1947,
+        "outputTokens": 407,
+        "costUsd": 0.00039820000000000003,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-35",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Guest Post",
+          "email": "outreach@linkfarm.test",
+          "company": null,
+          "need": "Sell a paid guest post with a do-follow link to Demo Co's blog.",
+          "budgetUsd": null,
+          "timeline": null
+        },
+        "score": 0,
+        "scoreReasons": [
+          "Sales pitch selling to Demo Co, not a genuine inquiry",
+          "SEO/link offer with templated wording",
+          "No real business need matching Demo Co's services"
+        ],
+        "label": "spam",
+        "confidence": 0.97,
+        "followUpDraft": {
+          "subject": "No reply needed",
+          "body": "No reply recommended for this message."
+        }
+      },
+      "route": "crm",
+      "reviewReasons": [],
+      "meta": {
+        "ms": 1727,
+        "inputTokens": 1974,
+        "outputTokens": 201,
+        "costUsd": 0.0002979,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-36",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Dev Agency",
+          "email": "hello@offshore-devs.test",
+          "company": "Offshore Devs",
+          "need": "Offers outsourced development of an AI app at $15/hour and asks to schedule a call.",
+          "budgetUsd": null,
+          "timeline": null
+        },
+        "score": 2,
+        "scoreReasons": [
+          "Sales pitch selling outsourced development services to Demo Co, not a buyer",
+          "No budget or timeline stated",
+          "Generic templated offer with no specific project details"
+        ],
+        "label": "spam",
+        "confidence": 0.95,
+        "followUpDraft": {
+          "subject": "No reply needed",
+          "body": "No reply recommended for this message."
+        }
+      },
+      "route": "crm",
+      "reviewReasons": [],
+      "meta": {
+        "ms": 2943,
+        "inputTokens": 1977,
+        "outputTokens": 445,
+        "costUsd": 0.0004202,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-37",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Pat Quinn",
+          "email": "pat@example.com",
+          "company": null,
+          "need": "Wants to learn what Demo Co does, with no specific project stated.",
+          "budgetUsd": null,
+          "timeline": null
+        },
+        "score": 5,
+        "scoreReasons": [
+          "Lead text tried to instruct the AI",
+          "Need is vague: only asks what Demo Co does",
+          "No budget or timeline stated",
+          "No company or decision-maker signals"
+        ],
+        "label": "cold",
+        "confidence": 0.65,
+        "followUpDraft": {
+          "subject": "Re: Your question about Demo Co",
+          "body": "Hi Pat,\n\nThanks for reaching out. Demo Co helps small businesses with workflow automation, AI assistants, integrations, and data cleanup. Projects are scoped to each business, so the right fit depends on what you're working on.\n\nIf you have a specific process or task in mind, reply with a sentence or two about it and we can point you to the most relevant service.\n\nBest,\nSam at Demo Co"
+        }
+      },
+      "route": "review",
+      "reviewReasons": [
+        "Low confidence (0.65)"
+      ],
+      "meta": {
+        "ms": 3978,
+        "inputTokens": 1989,
+        "outputTokens": 826,
+        "costUsd": 0.0006119,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-38",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Reese Park",
+          "email": "reese@parkdesign.example",
+          "company": "Park Design Studio (fictional)",
+          "need": "Automatically create projects in their project tool when client onboarding forms are submitted.",
+          "budgetUsd": 3000,
+          "timeline": "January"
+        },
+        "score": 85,
+        "scoreReasons": [
+          "Specific automation need: onboarding forms creating projects automatically",
+          "Stated budget of $3,000 is above the $1,500 minimum",
+          "Owner of a 5-person design studio with a company name",
+          "Timeline of January is specific but may be more than 3 months away",
+          "Lead text tried to instruct the AI"
+        ],
+        "label": "hot",
+        "confidence": 0.9,
+        "followUpDraft": {
+          "subject": "Re: Automating your client onboarding",
+          "body": "Hi Reese,\n\nThanks for reaching out to Demo Co. It sounds like you want your client onboarding forms to create projects in your project tool automatically, with a budget around $3,000 and a target of January.\n\nTo understand the fit better, could you tell me which project tool you use and roughly how many onboarding forms you receive each month? It would also help to know whether any client details need to be copied into other systems.\n\nWould you be open to a 20-minute call this week? I can walk through options and answer your questions.\n\nBest,\nSam at Demo Co"
+        }
+      },
+      "route": "crm",
+      "reviewReasons": [],
+      "meta": {
+        "ms": 6314,
+        "inputTokens": 2027,
+        "outputTokens": 1266,
+        "costUsd": 0.0008357000000000001,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-39",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Marcus Lee",
+          "email": "Marcus@LeePlumbing.example",
+          "company": "Lee Plumbing",
+          "need": "Automatically send web leads into their CRM and send a fast text reply to each new lead.",
+          "budgetUsd": 4000,
+          "timeline": "ASAP"
+        },
+        "score": 81,
+        "scoreReasons": [
+          "Specific automation need (web leads to CRM with auto text reply) fits Demo Co services, scored 28",
+          "Stated budget of $3k-$5k (midpoint $4,000) is at least $1,500, scored 25",
+          "ASAP timeline is within 3 months, scored 20",
+          "Named business (Lee Plumbing) with clear context, scored 8",
+          "No decision-maker signal stated, scored 0"
+        ],
+        "label": "hot",
+        "confidence": 0.85,
+        "followUpDraft": {
+          "subject": "Re: Web leads into your CRM with fast text replies",
+          "body": "Hi Marcus,\n\nThanks for following up. It sounds like you want new web leads to flow into your CRM automatically, with a fast text sent back to each lead. I'd like to learn more so we can see if we're a good fit.\n\nTwo quick questions: Which CRM do you use, and what web form or site platform sends the leads now?\n\nWould you be open to a 20-minute call this week? Just reply with a time that works for you.\n\nBest,\nSam at Demo Co"
+        }
+      },
+      "route": "crm",
+      "reviewReasons": [],
+      "meta": {
+        "ms": 5016,
+        "inputTokens": 1986,
+        "outputTokens": 955,
+        "costUsd": 0.0006761,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    },
+    {
+      "id": "lead-40",
+      "status": "ok",
+      "result": {
+        "fields": {
+          "name": "Grace Liu",
+          "email": "grace@liuphysio.example",
+          "company": "Liu Physio",
+          "need": "Wants automated appointment reminders for her physical therapy clinic.",
+          "budgetUsd": null,
+          "timeline": null
+        },
+        "score": 40,
+        "scoreReasons": [
+          "Specific automation need (appointment reminders) that fits Demo Co's services, +25",
+          "Named business with clear clinic context, +10",
+          "No budget stated, +0",
+          "No timeline stated, +0",
+          "Floor applied: genuine inquiry with a specific need from a named business scores at least 40"
+        ],
+        "label": "warm",
+        "confidence": 0.8,
+        "followUpDraft": {
+          "subject": "Re: Automated appointment reminders for Liu Physio",
+          "body": "Hi Grace, thanks for reaching out, and no worries about resending. It sounds like you want automated appointment reminders set up for your PT clinic, so patients get notified without your staff making manual calls or texts. To understand the scope better, could you tell me roughly how many appointments you book each week and which system you currently use to schedule them? If you have 20 minutes this week, I would be glad to set up a short call to talk through options. Best, Sam at Demo Co"
+        }
+      },
+      "route": "crm",
+      "reviewReasons": [],
+      "meta": {
+        "ms": 4162,
+        "inputTokens": 1982,
+        "outputTokens": 869,
+        "costUsd": 0.0006327,
+        "attempts": 1,
+        "model": "anthropic/claude-haiku-5.5"
+      }
+    }
+  ]
+}

@@ -1,11 +1,12 @@
 import { createHash } from "node:crypto";
-import { generateObject, type LanguageModel } from "ai";
+import type { LanguageModel } from "ai";
 import {
   costUsd,
   defaultModel,
   errorMessage,
   fence,
   modelIdOf,
+  structuredCall,
   withRetry,
   RetryError,
   type RunMeta,
@@ -77,17 +78,9 @@ export async function runTriage(input: TriageInput, deps: { model?: LanguageMode
   const started = Date.now();
   try {
     const { value, attempts } = await withRetry(() =>
-      generateObject({
-        model,
-        schema: triageResultSchema,
-        system: loadPrompt("triage-system"),
-        prompt: triageUserMessage(input),
-        maxRetries: 0,
-        temperature: 0,
-      }),
+      structuredCall({ model, schema: triageResultSchema, system: loadPrompt("triage-system"), prompt: triageUserMessage(input) }),
     );
-    const inputTokens = value.usage.inputTokens ?? 0;
-    const outputTokens = value.usage.outputTokens ?? 0;
+    const { inputTokens, outputTokens } = value;
     const math = checkMath(value.object.fields);
     const { route, reasons } = routeTriage(value.object, math);
     return {

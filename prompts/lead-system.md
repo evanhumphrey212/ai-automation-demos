@@ -20,6 +20,12 @@ Start at 0 and add:
 - Decision-maker signals (owner, founder, manager, "I can sign off"): up to 15.
 - Real business with a company name or clear business context: up to 10.
 
+Then apply these limits:
+
+- A genuine inquiry with a specific need that fits Demo Co, from a named business, scores at least 40 even without a budget or timeline. It's worth a follow-up.
+- If the stated budget is under $1,500, or the timeline is vague or more than 3 months away ("later this year", "someday", "spring" when that is more than 3 months off), the score is at most 69.
+- A vague or off-topic request ("how does AI work", a student project, asking for a job) scores at most 39.
+
 Subtract for spam signals: sales pitches selling *to* Demo Co, SEO or link offers, crypto, generic templated text, mismatched or throwaway details. A spam message scores 0–10.
 
 ## Label

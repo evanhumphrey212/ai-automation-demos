@@ -1,10 +1,11 @@
-import { generateObject, type LanguageModel } from "ai";
+import type { LanguageModel } from "ai";
 import {
   costUsd,
   defaultModel,
   errorMessage,
   fence,
   modelIdOf,
+  structuredCall,
   withRetry,
   type RunMeta,
   RetryError,
@@ -23,7 +24,8 @@ export type LeadRun = {
 
 export const LEAD_RULES = {
   minConfidence: 0.7,
-  highValueScore: 85,
+  /** A hot lead with at least this stated budget gets a personal reply from a person. */
+  highValueBudgetUsd: 5000,
   spamMinConfidence: 0.9,
 } as const;
 
@@ -34,8 +36,8 @@ export function leadDedupeKey(input: LeadInput): string {
 export function routeLead(r: LeadResult): { route: "crm" | "review"; reasons: string[] } {
   const reasons: string[] = [];
   if (r.confidence < LEAD_RULES.minConfidence) reasons.push(`Low confidence (${r.confidence.toFixed(2)})`);
-  if (r.label === "hot" && r.score >= LEAD_RULES.highValueScore)
-    reasons.push(`High-value lead (score ${r.score}), worth a human look`);
+  if (r.label === "hot" && (r.fields.budgetUsd ?? 0) >= LEAD_RULES.highValueBudgetUsd)
+    reasons.push(`High-value lead ($${r.fields.budgetUsd!.toLocaleString("en-US")} budget), worth a personal reply`);
   if (r.label === "spam" && r.confidence < LEAD_RULES.spamMinConfidence)
     reasons.push("Marked spam but not certain");
   return { route: reasons.length ? "review" : "crm", reasons };
@@ -59,17 +61,9 @@ export async function runLead(input: LeadInput, deps: { model?: LanguageModel } 
   const started = Date.now();
   try {
     const { value, attempts } = await withRetry(() =>
-      generateObject({
-        model,
-        schema: leadResultSchema,
-        system: loadPrompt("lead-system"),
-        prompt: leadUserMessage(input),
-        maxRetries: 0,
-        temperature: 0,
-      }),
+      structuredCall({ model, schema: leadResultSchema, system: loadPrompt("lead-system"), prompt: leadUserMessage(input) }),
     );
-    const inputTokens = value.usage.inputTokens ?? 0;
-    const outputTokens = value.usage.outputTokens ?? 0;
+    const { inputTokens, outputTokens } = value;
     const { route, reasons } = routeLead(value.object);
     return {
       status: "ok",

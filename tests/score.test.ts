@@ -51,6 +51,9 @@ describe("scoreLead", () => {
     // a → review, c (failed) → review: 2/2
     expect(s.reviewRecall).toBe(1);
   });
+  it("reports the share of all items sent to review", () => {
+    expect(s.reviewRate).toBeCloseTo(2 / 3);
+  });
   it("builds a confusion table", () => {
     expect(s.confusion.warm.hot).toBe(1);
     expect(s.confusion.cold.failed).toBe(1);
@@ -105,6 +108,7 @@ describe("scoreTriage", () => {
     expect(s.fieldExact).toBeCloseTo(3 / 4);
     expect(s.mathCatch).toBe(1);
     expect(s.reviewRecall).toBe(1);
+    expect(s.reviewRate).toBe(0.5);
     expect(s.confusion.invoice.receipt).toBe(1);
   });
 });

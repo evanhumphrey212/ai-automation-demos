@@ -35,14 +35,25 @@ describe("runLead routing", () => {
     expect(r.route).toBe("review");
     expect(r.reviewReasons.join(" ")).toMatch(/confidence/i);
   });
-  it("sends a hot lead scoring 85+ to review", async () => {
-    const r = await runLead(input, { model: mockModel([result({ label: "hot", score: 90, confidence: 0.95 })]) });
+  const withBudget = (b: number | null) => ({ name: "Dana Ortiz", email: input.email, company: null, need: "Reminders", budgetUsd: b, timeline: null });
+  it("sends a hot lead with a $5,000+ budget to review", async () => {
+    const r = await runLead(input, { model: mockModel([result({ label: "hot", score: 98, confidence: 0.95, fields: withBudget(5000) })]) });
     expect(r.route).toBe("review");
     expect(r.reviewReasons.join(" ")).toMatch(/high-value/i);
   });
-  it("keeps a hot lead scoring 84 in the CRM", async () => {
-    const r = await runLead(input, { model: mockModel([result({ label: "hot", score: 84, confidence: 0.95 })]) });
+  it("keeps a hot lead with a $4,999 budget in the CRM", async () => {
+    const r = await runLead(input, { model: mockModel([result({ label: "hot", score: 98, confidence: 0.95, fields: withBudget(4999) })]) });
     expect(r.route).toBe("crm");
+  });
+  it("keeps a hot lead with no budget stated in the CRM", async () => {
+    const r = await runLead(input, { model: mockModel([result({ label: "hot", score: 90, confidence: 0.95, fields: withBudget(null) })]) });
+    expect(r.route).toBe("crm");
+  });
+  it("does not send a capped score of 69 or a floor score of 40 to review by itself", async () => {
+    for (const score of [40, 69]) {
+      const r = await runLead(input, { model: mockModel([result({ label: "warm", score, confidence: 0.9 })]) });
+      expect(r.route, String(score)).toBe("crm");
+    }
   });
   it("sends spam with confidence under 0.9 to review", async () => {
     const r = await runLead(input, { model: mockModel([result({ label: "spam", score: 5, confidence: 0.85 })]) });

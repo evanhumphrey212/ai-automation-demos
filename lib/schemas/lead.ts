@@ -22,7 +22,7 @@ export const leadResultSchema = z.object({
     timeline: z.string().nullable(),
   }),
   score: z.number().int().min(0).max(100),
-  scoreReasons: z.array(z.string()).min(1).max(5),
+  scoreReasons: z.array(z.string()).min(1).max(8),
   label: z.enum(leadLabels),
   confidence: z.number().min(0).max(1),
   followUpDraft: z.object({ subject: z.string(), body: z.string() }),

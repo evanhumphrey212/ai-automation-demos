@@ -1,4 +1,5 @@
-import type { LanguageModel } from "ai";
+import { generateText, Output, type LanguageModel } from "ai";
+import type { z } from "zod";
 
 export const DEFAULT_MODEL_ID = "anthropic/claude-haiku-5.5";
 
@@ -74,4 +75,17 @@ export function modelIdOf(model: LanguageModel): string {
 export function fence(tag: string, text: string): string {
   const cleaned = text.replace(new RegExp(`</?\\s*${tag}\\s*>`, "gi"), "");
   return `<${tag}>\n${cleaned}\n</${tag}>`;
+}
+
+/** One structured-output call: the reply must parse against the schema or it throws (and withRetry tries again). */
+export async function structuredCall<S extends z.ZodType>(opts: { model: LanguageModel; schema: S; system: string; prompt: string }) {
+  const r = await generateText({
+    model: opts.model,
+    system: opts.system,
+    prompt: opts.prompt,
+    output: Output.object({ schema: opts.schema }),
+    maxRetries: 0,
+    temperature: 0,
+  });
+  return { object: r.output as z.infer<S>, inputTokens: r.usage.inputTokens ?? 0, outputTokens: r.usage.outputTokens ?? 0 };
 }

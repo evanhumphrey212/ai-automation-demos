@@ -17,9 +17,9 @@ Fill fields only from what is printed. Never calculate or guess a value that isn
 
 - vendor: the business that issued the invoice or receipt, else null.
 - amount: the total due (invoice) or total paid (receipt), as a number, else null.
-- currency: three-letter code such as USD, else null.
+- currency: three-letter code. A $ amount with no other currency shown is USD. Null if there is no amount.
 - dueDate: invoice due date as YYYY-MM-DD, else null.
-- invoiceNumber: as printed, else null.
+- invoiceNumber: the invoice or receipt number as printed, else null.
 - subtotal, tax: as printed, else null.
 - lineItemsTotal: add up the printed line item amounts yourself and give the sum. Null if there are no line items.
 

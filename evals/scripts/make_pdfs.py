@@ -134,7 +134,7 @@ quotes = [
     ("Estimate please", "Looking for an estimate to clean up and merge our customer spreadsheet, about 8,000 rows with duplicates.", False),
     ("RFQ: invoice processing automation", "We receive ~300 vendor invoices a month by email. Requesting a quote to automate data entry into QuickBooks.", False),
     ("Pricing?", "Do you do monthly retainers for automation support? What are your rates?", False),
-    ("Can you help with our forms", "We have 12 paper intake forms we'd like turned into online forms that feed a spreadsheet. Ballpark cost?", True),
+    ("Can you help with our forms", "We have 12 paper intake forms we'd like turned into online forms that feed a spreadsheet. Ballpark cost?", False),
 ]
 for k, (subj, body, rev) in enumerate(quotes, start=16):
     add(f"tri-{k:02d}", f"contact{k}@prospect{k}.example", subj, body, "quote_request", nul, review=rev)

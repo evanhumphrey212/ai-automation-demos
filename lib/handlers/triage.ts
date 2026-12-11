@@ -1,6 +1,6 @@
 import { triageInputSchema, type TriageInput } from "@/lib/schemas/triage";
 import { runTriage, triageDedupeKey, type TriageRun } from "@/lib/pipelines/triage";
-import { extractPdfText, isPdf } from "@/lib/pdf";
+import { readPdf, isPdf } from "@/lib/pdf";
 import { guard } from "@/lib/guard";
 import type { Db } from "@/lib/db";
 
@@ -28,14 +28,28 @@ export function makeTriageHandler(deps: Deps) {
     const text = (k: string) => (typeof fd.get(k) === "string" ? (fd.get(k) as string) : "");
     const raw: Record<string, string> = { from: text("from"), subject: text("subject"), body: text("body") };
 
+    // Cheap checks first: the text fields and the file's size and type.
+    const fieldsOnly = triageInputSchema.safeParse(raw);
+    if (!fieldsOnly.success) return invalid(...fieldsOnly.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`));
+
     const file = fd.get("file");
+    let pdfBytes: Uint8Array | null = null;
     if (file && typeof file !== "string" && file.size > 0) {
       if (file.size > MAX_PDF_BYTES) return invalid("Attachments must be 2 MB or smaller.");
-      const bytes = new Uint8Array(await file.arrayBuffer());
-      if (!isPdf(bytes)) return invalid("The attachment must be a PDF.");
+      pdfBytes = new Uint8Array(await file.arrayBuffer());
+      if (!isPdf(pdfBytes)) return invalid("The attachment must be a PDF.");
+    }
+
+    // Limits come before the expensive work (opening the PDF, calling the AI).
+    const sessionId = await deps.session();
+    const db = deps.db();
+    const g = await guard(db, sessionId);
+    if (!g.ok) return json({ status: "limited", reason: g.reason }, 429);
+
+    if (pdfBytes && file && typeof file !== "string") {
       let extracted: { text: string; pages: number };
       try {
-        extracted = await extractPdfText(bytes);
+        extracted = await readPdf(pdfBytes, { maxPages: MAX_PDF_PAGES });
       } catch {
         return invalid("That PDF couldn't be opened. Try another file.");
       }
@@ -48,11 +62,6 @@ export function makeTriageHandler(deps: Deps) {
     const parsed = triageInputSchema.safeParse(raw);
     if (!parsed.success) return invalid(...parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`));
     const input = parsed.data;
-
-    const sessionId = await deps.session();
-    const db = deps.db();
-    const g = await guard(db, sessionId);
-    if (!g.ok) return json({ status: "limited", reason: g.reason }, 429);
 
     const run = await deps.run(input);
     if (run.status === "failed" && run.errorKind === "quota") return json({ status: "limited", reason: "credit" }, 429);

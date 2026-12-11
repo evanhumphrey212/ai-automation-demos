@@ -10,7 +10,7 @@ import { dataDir, loadLeadItems, loadTriageItems, type LeadItem, type TriageItem
 import { scoreLead, scoreTriage, type LeadScores, type TriageScores } from "@/evals/score";
 import { runLead, type LeadRun } from "@/lib/pipelines/lead";
 import { runTriage, type TriageRun } from "@/lib/pipelines/triage";
-import { extractPdfText } from "@/lib/pdf";
+import { readPdf } from "@/lib/pdf";
 import { DEFAULT_MODEL_ID } from "@/lib/ai";
 
 type Target = "code" | "n8n";
@@ -59,7 +59,7 @@ async function triageInputFor(item: TriageItem) {
   const { attachmentFile, ...rest } = item.input;
   if (!attachmentFile) return { input: rest, pdf: undefined as Buffer | undefined };
   const pdf = readFileSync(path.join(dataDir, "pdfs", attachmentFile));
-  const { text } = await extractPdfText(pdf);
+  const { text } = await readPdf(pdf, { maxPages: 5 });
   return { input: { ...rest, attachmentText: text }, pdf };
 }
 

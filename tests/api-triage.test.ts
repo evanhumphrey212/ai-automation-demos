@@ -9,10 +9,10 @@ const okRun: TriageRun = {
   status: "ok", route: "review", reviewReasons: ["Numbers don't add up"], mathCheck: { ok: false, detail: "x" }, meta,
   result: { type: "invoice", confidence: 0.95, summary: "s", replyDraft: null, fields: { vendor: "V", amount: 575.7, currency: "USD", dueDate: "2026-12-18", invoiceNumber: "RC-3302", subtotal: 540, tax: 35.7, lineItemsTotal: 510 } },
 };
-function deps(over: { run?: (i: unknown) => Promise<TriageRun> } = {}) {
+function deps(over: { run?: (i: unknown) => Promise<TriageRun>; rate?: boolean } = {}) {
   const calls: Record<string, unknown[][]> = {};
   const rec = (n: string, r: unknown) => async (...a: unknown[]) => ((calls[n] ??= []).push(a), r);
-  const db = { rateCheck: rec("rateCheck", true), bumpUsage: rec("bumpUsage", 1), saveDocument: rec("saveDocument", { id: 3, duplicate: false }), addReview: rec("addReview", 1), logRun: rec("logRun", undefined) };
+  const db = { rateCheck: rec("rateCheck", over.rate ?? true), bumpUsage: rec("bumpUsage", 1), saveDocument: rec("saveDocument", { id: 3, duplicate: false }), addReview: rec("addReview", 1), logRun: rec("logRun", undefined) };
   const seen: unknown[] = [];
   return { calls, seen, d: { db: () => db as never, session: async () => "s", run: over.run ?? (async (i: unknown) => (seen.push(i), okRun)) } };
 }
@@ -55,6 +55,19 @@ describe("POST /api/triage", () => {
     expect(body.mathCheck.ok).toBe(false);
     expect((seen[0] as { attachmentText: string }).attachmentText).toContain("RC-3302");
     expect(calls.addReview[0][1]).toBe("triage");
+  });
+  it("checks the visitor's limits before opening a PDF", async () => {
+    const { d } = deps({ rate: false });
+    const junk = new TextEncoder().encode("%PDF-1.4 not really a pdf");
+    const res = await makeTriageHandler(d)(form(email, { bytes: junk, name: "junk.pdf" }));
+    expect(res.status).toBe(429);
+  });
+  it("rejects a PDF over the page limit", async () => {
+    const { d } = deps();
+    const six = new Uint8Array(readFileSync(path.join(process.cwd(), "tests/fixtures/six-pages.pdf")));
+    const res = await makeTriageHandler(d)(form(email, { bytes: six, name: "six.pdf" }));
+    expect(res.status).toBe(400);
+    expect((await res.json()).errors.join(" ")).toMatch(/at most 5 pages/);
   });
   it("requires a sender", async () => {
     const { d } = deps();

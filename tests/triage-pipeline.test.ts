@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { checkMath, runTriage, triageDedupeKey } from "@/lib/pipelines/triage";
-import { extractPdfText } from "@/lib/pdf";
+import { readPdf } from "@/lib/pdf";
 import { mockModel } from "./helpers/mock-model";
 import type { TriageInput, TriageResult } from "@/lib/schemas/triage";
 
@@ -107,7 +107,7 @@ describe("helpers", () => {
   });
   it("extracts text from a generated invoice PDF", async () => {
     const buf = readFileSync(path.join(process.cwd(), "evals/data/pdfs/inv-01.pdf"));
-    const { text, pages } = await extractPdfText(buf);
+    const { text, pages } = await readPdf(new Uint8Array(buf), { maxPages: 5 });
     expect(text).toContain("PS-2041");
     expect(pages).toBe(1);
   });

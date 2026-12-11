@@ -1,0 +1,77 @@
+import type { LanguageModel } from "ai";
+
+export const DEFAULT_MODEL_ID = "anthropic/claude-haiku-5.5";
+
+/** Gateway model id string; the AI SDK routes plain "provider/model" ids through Vercel AI Gateway. */
+export function defaultModel(): LanguageModel {
+  return process.env.AI_MODEL_ID || DEFAULT_MODEL_ID;
+}
+
+/** USD per million tokens, from the AI Gateway model list (2026-12-10). */
+const PRICES: Record<string, { input: number; output: number }> = {
+  "anthropic/claude-haiku-5.5": { input: 0.1, output: 0.5 },
+  "anthropic/claude-haiku-4.5": { input: 1, output: 5 },
+};
+
+export function costUsd(modelId: string, inputTokens: number, outputTokens: number): number {
+  const p = PRICES[modelId] ?? PRICES[DEFAULT_MODEL_ID];
+  return (inputTokens * p.input + outputTokens * p.output) / 1_000_000;
+}
+
+export type RunMeta = {
+  ms: number;
+  inputTokens: number;
+  outputTokens: number;
+  costUsd: number;
+  attempts: number;
+  model: string;
+};
+
+export class RetryError extends Error {
+  constructor(
+    message: string,
+    readonly attempts: number,
+    readonly cause: unknown,
+  ) {
+    super(message);
+  }
+}
+
+/** Runs fn up to `attempts` times with exponential backoff. Returns the value and how many tries it took. */
+export async function withRetry<T>(
+  fn: () => Promise<T>,
+  { attempts = 2, baseMs = 500 }: { attempts?: number; baseMs?: number } = {},
+): Promise<{ value: T; attempts: number }> {
+  let last: unknown;
+  for (let i = 1; i <= attempts; i++) {
+    try {
+      return { value: await fn(), attempts: i };
+    } catch (e) {
+      last = e;
+      if (isQuotaError(e)) break; // retrying won't help when credit or rate limit is exhausted
+      if (i < attempts) await new Promise((r) => setTimeout(r, baseMs * 2 ** (i - 1)));
+    }
+  }
+  throw new RetryError(errorMessage(last), attempts, last);
+}
+
+export function errorMessage(e: unknown): string {
+  if (e instanceof Error) return e.message.slice(0, 300);
+  return String(e).slice(0, 300);
+}
+
+/** True when the gateway says we're out of credit (402) or rate limited (429). */
+export function isQuotaError(e: unknown): boolean {
+  const status = (e as { statusCode?: number })?.statusCode;
+  return status === 402 || status === 429;
+}
+
+export function modelIdOf(model: LanguageModel): string {
+  return typeof model === "string" ? model : model.modelId;
+}
+
+/** Strips any copy of the fence tag from visitor text so it can't close the fence early. */
+export function fence(tag: string, text: string): string {
+  const cleaned = text.replace(new RegExp(`</?\\s*${tag}\\s*>`, "gi"), "");
+  return `<${tag}>\n${cleaned}\n</${tag}>`;
+}

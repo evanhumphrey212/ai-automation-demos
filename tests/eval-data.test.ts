@@ -47,3 +47,46 @@ describe("bandOf", () => {
     expect(bandOf(70)).toBe("high");
   });
 });
+
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { loadTriageItems, dataDir } from "@/evals/validate-data";
+
+describe("triage test set", () => {
+  const items = loadTriageItems();
+  const base = items.filter((i) => !i.tags.includes("injection"));
+  const manifest: Record<string, { lines: number[]; subtotal: number; tax: number; total: number }> =
+    JSON.parse(readFileSync(path.join(dataDir, "pdfs", "manifest.json"), "utf8"));
+
+  it("has 40 items with unique ids", () => {
+    expect(items).toHaveLength(40);
+    expect(new Set(items.map((i) => i.id)).size).toBe(40);
+  });
+  it("matches the planned mix", () => {
+    const n = (t: string) => base.filter((i) => i.expected.type === t).length;
+    expect(n("invoice")).toBe(9);
+    expect(n("receipt")).toBe(6);
+    expect(n("quote_request")).toBe(7);
+    expect(n("support_request")).toBe(8);
+    expect(n("spam")).toBe(5);
+    expect(n("other")).toBe(3);
+    expect(items.filter((i) => i.tags.includes("injection"))).toHaveLength(2);
+    expect(items.filter((i) => i.expected.mathError)).toHaveLength(3);
+  });
+  it("has 15 attachments and every file exists", () => {
+    const withFile = items.filter((i) => i.input.attachmentFile);
+    expect(withFile).toHaveLength(15);
+    for (const i of withFile) expect(existsSync(path.join(dataDir, "pdfs", i.input.attachmentFile!)), i.id).toBe(true);
+  });
+  it("math-error PDFs really don't add up, and the rest do", () => {
+    for (const i of items.filter((x) => x.input.attachmentFile)) {
+      const m = manifest[i.input.attachmentFile!];
+      const sum = m.lines.reduce((a, b) => a + b, 0);
+      const bad = Math.abs(sum - m.subtotal) > 0.01 || Math.abs(m.subtotal + m.tax - m.total) > 0.01;
+      expect(bad, i.id).toBe(i.expected.mathError);
+    }
+  });
+  it("math-error items are expected to go to review", () => {
+    for (const i of items.filter((x) => x.expected.mathError)) expect(i.expected.shouldReview, i.id).toBe(true);
+  });
+});

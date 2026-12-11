@@ -1,0 +1,137 @@
+{
+  "inv-01.pdf": {
+    "lines": [
+      180.0,
+      96.0,
+      25.0
+    ],
+    "subtotal": 301.0,
+    "tax": 24.08,
+    "total": 325.08
+  },
+  "inv-02.pdf": {
+    "lines": [
+      650.0,
+      240.0
+    ],
+    "subtotal": 890.0,
+    "tax": 0.0,
+    "total": 890.0
+  },
+  "inv-03.pdf": {
+    "lines": [
+      320.0,
+      140.0
+    ],
+    "subtotal": 460.0,
+    "tax": 32.2,
+    "total": 492.2
+  },
+  "inv-04.pdf": {
+    "lines": [
+      89.0,
+      145.0,
+      30.0
+    ],
+    "subtotal": 264.0,
+    "tax": 18.48,
+    "total": 282.48
+  },
+  "inv-05.pdf": {
+    "lines": [
+      1850.0,
+      120.0
+    ],
+    "subtotal": 1970.0,
+    "tax": 0.0,
+    "total": 1970.0
+  },
+  "inv-06.pdf": {
+    "lines": [
+      299.0,
+      18.0
+    ],
+    "subtotal": 317.0,
+    "tax": 0.0,
+    "total": 317.0
+  },
+  "inv-07.pdf": {
+    "lines": [
+      400.0,
+      60.0,
+      50.0
+    ],
+    "subtotal": 540.0,
+    "tax": 35.7,
+    "total": 575.7
+  },
+  "inv-08.pdf": {
+    "lines": [
+      375.0,
+      82.5
+    ],
+    "subtotal": 457.5,
+    "tax": 32.03,
+    "total": 520.0
+  },
+  "inv-09.pdf": {
+    "lines": [
+      800.0,
+      150.0
+    ],
+    "subtotal": 1050.0,
+    "tax": 0.0,
+    "total": 1050.0
+  },
+  "rec-01.pdf": {
+    "lines": [
+      79.99,
+      44.95
+    ],
+    "subtotal": 124.94,
+    "tax": 9.99,
+    "total": 134.93
+  },
+  "rec-02.pdf": {
+    "lines": [
+      68.4
+    ],
+    "subtotal": 68.4,
+    "tax": 0.0,
+    "total": 68.4
+  },
+  "rec-03.pdf": {
+    "lines": [
+      75.0
+    ],
+    "subtotal": 75.0,
+    "tax": 0.0,
+    "total": 75.0
+  },
+  "rec-04.pdf": {
+    "lines": [
+      54.2,
+      10.0
+    ],
+    "subtotal": 64.2,
+    "tax": 4.34,
+    "total": 68.54
+  },
+  "rec-05.pdf": {
+    "lines": [
+      129.0,
+      12.48
+    ],
+    "subtotal": 141.48,
+    "tax": 11.32,
+    "total": 152.8
+  },
+  "rec-06.pdf": {
+    "lines": [
+      87.0
+    ],
+    "subtotal": 87.0,
+    "tax": 0.0,
+    "total": 87.0
+  }
+}

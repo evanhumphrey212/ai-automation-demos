@@ -109,7 +109,6 @@ export async function structuredCall<S extends z.ZodType>(opts: { model: Languag
     prompt: opts.prompt,
     output: Output.object({ schema: opts.schema }),
     maxRetries: 0,
-    temperature: 0,
     maxOutputTokens: MAX_OUTPUT_TOKENS,
     abortSignal: AbortSignal.timeout(CALL_TIMEOUT_MS),
   });

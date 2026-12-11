@@ -5,7 +5,7 @@ Two AI automations for a small services business, each built twice (once in code
 - **Lead intake:** a website inquiry comes in. Claude pulls out the details, scores the lead against a written rubric, drafts a reply and saves it to the CRM. Uncertain leads and big-budget leads go to a person first.
 - **Inbox triage:** an email arrives, maybe with an invoice or receipt PDF. Claude sorts it into one of six types and pulls out the vendor, amount, due date and invoice number. Code then checks that the numbers add up, and the email is filed. Doubtful emails, bad math and invoices with no amount go to a person.
 
-**Try it:** [live demo](#) (link added at deploy) · **Watch it:** [video walkthroughs](#video-walkthroughs)
+**Try it:** [live demo](https://ai-automation-demos-puce.vercel.app). **Watch it:** [video walkthroughs](#video-walkthroughs) (coming soon).
 
 Demo Co and every lead, email and invoice in this repo are fictional.
 
@@ -93,7 +93,7 @@ Two short videos, about 2–3 minutes each (links added when recorded). Scripts 
 ## Known limits
 
 - **Small test sets.** 40 examples per demo catches real problems, but one wrong answer moves a score by 2.5 points. The examples were written for this demo, not taken from a real business.
-- **Some run-to-run variation.** Even at temperature 0 the model can vary. In live runs, one $6,000 lead was sometimes labeled warm instead of hot, so it skipped review.
+- **Some run-to-run variation.** Claude Haiku 5.5 doesn't support a temperature setting, so answers can vary between runs. In live runs, one $6,000 lead was sometimes labeled warm instead of hot, so it skipped review.
 - **Text PDFs only.** Scanned PDFs get a clear message instead of a guess; there is no OCR.
 - **Slightly different PDF readers.** The n8n version reads PDFs with n8n's own extractor, so its text can differ slightly from the coded version's.
 - **Demo-grade inbox handling.** The n8n triage workflow takes email through a webhook. A Gmail-watching trigger that posts to the same webhook is a small addition.

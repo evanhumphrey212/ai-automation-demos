@@ -88,7 +88,7 @@ export default function Results() {
             <Row label="Share of all leads sent to review" code={pct(L(lc)?.reviewRate)} n8n={pct(L(ln)?.reviewRate)} />
             <Row label="Failed runs" code={lc ? `${lc.scores.failures} of ${lc.scores.n}` : "not run"} n8n={ln ? `${ln.scores.failures} of ${ln.scores.n}` : "not run"} />
             <Row label="Average time per lead" code={secs(L(lc)?.avgMs)} n8n={secs(L(ln)?.avgMs)} />
-            <Row label="Average AI cost per lead" code={cost(L(lc)?.avgCostUsd)} n8n={ln ? "same prompts and model" : "not run"} />
+            <Row label="Average AI cost per lead" code={cost(L(lc)?.avgCostUsd)} n8n={cost(L(ln)?.avgCostUsd)} />
             <Row label="Last run" code={day(lc)} n8n={day(ln)} />
           </tbody>
         </table>
@@ -113,7 +113,7 @@ export default function Results() {
             <Row label="Share of all emails sent to review" code={pct(T(tc)?.reviewRate)} n8n={pct(T(tn)?.reviewRate)} />
             <Row label="Failed runs" code={tc ? `${tc.scores.failures} of ${tc.scores.n}` : "not run"} n8n={tn ? `${tn.scores.failures} of ${tn.scores.n}` : "not run"} />
             <Row label="Average time per email" code={secs(T(tc)?.avgMs)} n8n={secs(T(tn)?.avgMs)} />
-            <Row label="Average AI cost per email" code={cost(T(tc)?.avgCostUsd)} n8n={tn ? "same prompts and model" : "not run"} />
+            <Row label="Average AI cost per email" code={cost(T(tc)?.avgCostUsd)} n8n={cost(T(tn)?.avgCostUsd)} />
             <Row label="Last run" code={day(tc)} n8n={day(tn)} />
           </tbody>
         </table>

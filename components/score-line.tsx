@@ -1,6 +1,6 @@
 import { loadScores } from "@/lib/results";
 
-const pct = (x: number) => `${Math.round(x * 100)}%`;
+const pct = (x: number) => `${Number((x * 100).toFixed(1))}%`;
 const day = (iso: string) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 
 /** One-sentence measured score for a demo, or a plain note that it hasn't been scored yet. */

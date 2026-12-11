@@ -49,6 +49,15 @@ export function makeDb(client: RpcClient) {
       });
       return first(rows);
     },
+    async findLead(sessionId: string, key: string) {
+      const rows = await call<{ id: number; result: unknown; route: string }[]>("find_lead", { p_session: sessionId, p_key: key });
+      return first(rows ?? []) ?? null;
+    },
+    async findDocument(sessionId: string, key: string) {
+      const rows = await call<{ id: number; result: unknown; route: string; math_ok: boolean | null }[]>("find_document", { p_session: sessionId, p_key: key });
+      const row = first(rows ?? []);
+      return row ? { id: row.id, result: row.result, route: row.route, mathOk: row.math_ok } : null;
+    },
     addReview: (sessionId: string | null, demo: "lead" | "triage", refId: number, reasons: string[]) =>
       call<number>("add_review", { p_session: sessionId, p_demo: demo, p_ref: refId, p_reasons: reasons }),
     listReview: (sessionId: string) => call<ReviewRow[]>("list_review", { p_session: sessionId }),

@@ -54,7 +54,7 @@ flowchart LR
 - **Duplicates don't create a second record.** In the coded version this is per session; in n8n it's per email address or message hash.
 - **Visitor text can't change the instructions.** Anything a visitor types is fenced inside `<lead>` or `<email>` tags, and the prompt says to treat it as data. The test sets include injection attempts.
 - **Every run is logged.** The log records the result, time and AI cost, and failed runs show on the home page.
-- **The live site has hard limits.** Each visitor gets 10 runs per 10 minutes, and the whole site gets 300 AI calls a day. PDFs must be text PDFs, 2 MB or smaller, up to 5 pages, and they're read in memory, never stored. Visitor data is deleted nightly.
+- **The live site has hard limits.** Each visitor gets 10 runs per 10 minutes (20 per IP address), and the whole site gets 100 runs a day. Running the same lead or email again returns the saved result without a new AI call. PDFs must be text PDFs, 2 MB or smaller, up to 5 pages, and they're read in memory, never stored. Visitor data is deleted nightly.
 
 ## What's in the repo
 

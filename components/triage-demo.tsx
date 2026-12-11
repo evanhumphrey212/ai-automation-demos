@@ -10,8 +10,10 @@ import type { TriageSample } from "@/lib/samples";
 import type { TriageResult } from "@/lib/schemas/triage";
 import type { RunMeta } from "@/lib/ai";
 import { REPO_URL } from "@/components/site-nav";
+import { readReply, MAX_UPLOAD_BYTES, type ErrorReply } from "@/lib/reply";
 
 type ApiReply =
+  | ErrorReply
   | { status: "ok" | "failed"; route: "filed" | "review"; reviewReasons: string[]; result: TriageResult | null; mathCheck: { ok: boolean; detail: string } | null; duplicate: boolean; meta: RunMeta; error?: string }
   | { status: "invalid"; errors: string[] }
   | { status: "limited"; reason: "rate" | "daily_cap" | "credit" };
@@ -92,6 +94,10 @@ export function TriageDemo({ samples }: { samples: TriageSample[] }) {
 
   async function run(e: React.FormEvent) {
     e.preventDefault();
+    if (file && file.size > MAX_UPLOAD_BYTES) {
+      setReply({ status: "error", message: "That file is too large. Attachments must be 2 MB or smaller." });
+      return;
+    }
     setBusy(true);
     setReply(null);
     try {
@@ -101,9 +107,9 @@ export function TriageDemo({ samples }: { samples: TriageSample[] }) {
       fd.set("body", form.body);
       if (file) fd.set("file", file);
       const res = await fetch("/api/triage", { method: "POST", body: fd });
-      setReply((await res.json()) as ApiReply);
+      setReply(await readReply<ApiReply>(res));
     } catch {
-      setReply({ status: "invalid", errors: ["Couldn't reach the server. Check your connection and run it again."] });
+      setReply({ status: "error", message: "Couldn't reach the server. Check your connection and run it again." });
     } finally {
       setBusy(false);
       setRuns((n) => n + 1);
@@ -145,10 +151,15 @@ export function TriageDemo({ samples }: { samples: TriageSample[] }) {
             <ul className="mt-2 list-disc pl-5">{reply.errors.map((x) => <li key={x}>{x}</li>)}</ul>
           </div>
         ) : null}
+        {reply?.status === "error" ? (
+          <div role="alert" className="rounded-md border border-stamp-review/40 bg-card p-5 text-[15px]">
+            <p className="font-semibold text-stamp-review">{reply.message}</p>
+          </div>
+        ) : null}
         {reply?.status === "limited" ? (
           <div role="alert" className="rounded-md border bg-card p-5 text-[15px]">
             <p className="font-semibold">{limitText[reply.reason]}</p>
-            <p className="mt-2 text-muted-foreground">You can still see it working in the <a className="text-primary hover:underline" href={`${REPO_URL}#video-walkthroughs`}>video walkthrough</a>.</p>
+            <p className="mt-2 text-muted-foreground">You can still see how it scored on the full test set on the <a className="text-primary hover:underline" href="/results">results page</a>, or read the code on <a className="text-primary hover:underline" href={REPO_URL}>GitHub</a>.</p>
           </div>
         ) : null}
         {reply && (reply.status === "ok" || reply.status === "failed") ? (

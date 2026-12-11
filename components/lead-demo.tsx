@@ -10,8 +10,10 @@ import type { LeadSample } from "@/lib/samples";
 import type { LeadResult } from "@/lib/schemas/lead";
 import type { RunMeta } from "@/lib/ai";
 import { REPO_URL } from "@/components/site-nav";
+import { readReply, type ErrorReply } from "@/lib/reply";
 
 type ApiReply =
+  | ErrorReply
   | { status: "ok" | "failed"; route: "crm" | "review"; reviewReasons: string[]; result: LeadResult | null; duplicate: boolean; meta: RunMeta; error?: string }
   | { status: "invalid"; errors: string[] }
   | { status: "limited"; reason: "rate" | "daily_cap" | "credit" };
@@ -71,9 +73,9 @@ export function LeadDemo({ samples }: { samples: LeadSample[] }) {
     try {
       const body = Object.fromEntries(Object.entries(form).filter(([, v]) => v.trim() !== ""));
       const res = await fetch("/api/lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-      setReply((await res.json()) as ApiReply);
+      setReply(await readReply<ApiReply>(res));
     } catch {
-      setReply({ status: "failed", route: "review", reviewReasons: [], result: null, duplicate: false, meta: { ms: 0, inputTokens: 0, outputTokens: 0, costUsd: 0, attempts: 0, model: "" }, error: "Couldn't reach the server. Check your connection and run it again." });
+      setReply({ status: "error", message: "Couldn't reach the server. Check your connection and run it again." });
     } finally {
       setBusy(false);
       setRuns((n) => n + 1);
@@ -127,10 +129,15 @@ export function LeadDemo({ samples }: { samples: LeadSample[] }) {
             <ul className="mt-2 list-disc pl-5">{reply.errors.map((e) => <li key={e}>{e}</li>)}</ul>
           </div>
         ) : null}
+        {reply?.status === "error" ? (
+          <div role="alert" className="rounded-md border border-stamp-review/40 bg-card p-5 text-[15px]">
+            <p className="font-semibold text-stamp-review">{reply.message}</p>
+          </div>
+        ) : null}
         {reply?.status === "limited" ? (
           <div role="alert" className="rounded-md border bg-card p-5 text-[15px]">
             <p className="font-semibold">{limitText[reply.reason]}</p>
-            <p className="mt-2 text-muted-foreground">You can still see it working in the <a className="text-primary hover:underline" href={`${REPO_URL}#video-walkthroughs`}>video walkthrough</a>.</p>
+            <p className="mt-2 text-muted-foreground">You can still see how it scored on the full test set on the <a className="text-primary hover:underline" href="/results">results page</a>, or read the code on <a className="text-primary hover:underline" href={REPO_URL}>GitHub</a>.</p>
           </div>
         ) : null}
         {reply && (reply.status === "ok" || reply.status === "failed") ? (

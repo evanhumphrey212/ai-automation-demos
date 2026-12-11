@@ -104,6 +104,10 @@ describe("helpers", () => {
   it("dedupe key is stable and changes with content", () => {
     expect(triageDedupeKey(input)).toBe(triageDedupeKey({ ...input }));
     expect(triageDedupeKey(input)).not.toBe(triageDedupeKey({ ...input, body: "other" }));
+    const pdfA = new Uint8Array([1, 2, 3]);
+    expect(triageDedupeKey(input, pdfA)).toBe(triageDedupeKey(input, new Uint8Array([1, 2, 3])));
+    expect(triageDedupeKey(input, pdfA)).not.toBe(triageDedupeKey(input, new Uint8Array([1, 2, 4])));
+    expect(triageDedupeKey(input, pdfA)).not.toBe(triageDedupeKey(input));
   });
   it("extracts text from a generated invoice PDF", async () => {
     const buf = readFileSync(path.join(process.cwd(), "evals/data/pdfs/inv-01.pdf"));

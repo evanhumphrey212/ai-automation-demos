@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { guard, DAILY_CAP } from "@/lib/guard";
+import { guard, ipKey, DAILY_CAP, IP_LIMIT } from "@/lib/guard";
 import { makeLeadHandler } from "@/lib/handlers/lead";
 import type { LeadRun } from "@/lib/pipelines/lead";
 
@@ -10,6 +10,7 @@ function fakeDb(over: Partial<Record<string, unknown>> = {}) {
     rateCheck: rec("rateCheck", over.rateOk ?? true),
     bumpUsage: rec("bumpUsage", over.usage ?? 1),
     saveLead: rec("saveLead", over.saved ?? { id: 7, duplicate: false }),
+    findLead: rec("findLead", over.found ?? null),
     addReview: rec("addReview", 1),
     logRun: rec("logRun", undefined),
   };
@@ -39,7 +40,53 @@ describe("guard", () => {
   });
 });
 
+describe("cost limits", () => {
+  it("allows 100 AI requests a day across the whole site", () => {
+    expect(DAILY_CAP).toBe(100);
+  });
+  it("turns an IP address into a stable id without storing the address", () => {
+    expect(ipKey("203.0.113.9")).toBe(ipKey("203.0.113.9"));
+    expect(ipKey("203.0.113.9")).not.toBe(ipKey("203.0.113.10"));
+    expect(ipKey("203.0.113.9")).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
+    expect(ipKey("203.0.113.9")).not.toContain("203");
+  });
+  it("refuses when the visitor's IP address is over its limit, even with a fresh session", async () => {
+    const ip = ipKey("203.0.113.9");
+    const { db, calls } = fakeDb({ rateOk: (id: string) => id !== ip });
+    expect(await guard(db as never, "s", ip)).toEqual({ ok: false, reason: "rate" });
+    expect(calls.rateCheck[1]).toEqual([ip, IP_LIMIT, 10]);
+  });
+  it("the lead API checks the caller's IP address", async () => {
+    const { db, calls } = fakeDb();
+    const r = new Request("http://x/api/lead", { method: "POST", headers: { "content-type": "application/json", "x-forwarded-for": "203.0.113.9, 10.0.0.1" }, body: JSON.stringify(lead) });
+    await makeLeadHandler({ db: () => db as never, run: async () => okRun, session: async () => "s" })(r);
+    expect(calls.rateCheck.map((c) => c[0])).toEqual(["s", ipKey("203.0.113.9")]);
+  });
+});
+
 describe("POST /api/lead", () => {
+  it("returns the stored record for a lead already in this session, without calling the AI", async () => {
+    const stored = { id: 7, result: okRun.result, route: "review" };
+    const { db, calls } = fakeDb({ found: stored });
+    let ran = false;
+    const res = await makeLeadHandler({ db: () => db as never, run: async () => ((ran = true), okRun), session: async () => "s" })(req(lead));
+    const body = await res.json();
+    expect(ran).toBe(false);
+    expect(body.duplicate).toBe(true);
+    expect(body.route).toBe("review");
+    expect(body.result).toEqual(okRun.result);
+    expect(body.meta.costUsd).toBe(0);
+    expect(calls.findLead[0]).toEqual(["s", "a@b.example"]);
+    expect(calls.rateCheck).toBeUndefined();
+    expect(calls.saveLead).toBeUndefined();
+  });
+  it("saves a failed run and puts it in the review queue", async () => {
+    const { db, calls } = fakeDb();
+    const failed: LeadRun = { ...okRun, status: "failed", result: undefined, route: "review", reviewReasons: ["The AI step failed; a person should handle this lead"], error: "timeout" };
+    await makeLeadHandler({ db: () => db as never, run: async () => failed, session: async () => "s" })(req(lead));
+    expect(calls.saveLead[0]).toEqual(["s", "a@b.example", lead, null, "review"]);
+    expect(calls.addReview[0]).toEqual(["s", "lead", 7, failed.reviewReasons]);
+  });
   it("runs, saves and logs a valid lead", async () => {
     const { db, calls } = fakeDb();
     const res = await makeLeadHandler({ db: () => db as never, run: async () => okRun, session: async () => "s" })(req(lead));

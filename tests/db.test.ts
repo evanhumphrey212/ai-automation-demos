@@ -96,6 +96,37 @@ describe("usage and rate limits", () => {
   });
 });
 
+describe("find_lead and find_document", () => {
+  const D = "44444444-4444-4444-4444-444444444444";
+  it("find_lead returns a stored lead with its result and route", async () => {
+    await q(`select * from save_lead($1,'f@b.com','{}'::jsonb,'{"label":"warm"}'::jsonb,'review')`, [D]);
+    const rows = await q("select * from find_lead($1,'f@b.com')", [D]);
+    expect(rows).toHaveLength(1);
+    expect(rows[0].result).toEqual({ label: "warm" });
+    expect(rows[0].route).toBe("review");
+  });
+  it("find_lead ignores a lead whose AI step failed, so it can be tried again", async () => {
+    await q("select * from save_lead($1,'g@b.com','{}'::jsonb,null,'review')", [D]);
+    expect(await q("select * from find_lead($1,'g@b.com')", [D])).toHaveLength(0);
+  });
+  it("find_lead only sees this session's leads", async () => {
+    expect(await q("select * from find_lead($1,'f@b.com')", [A])).toHaveLength(0);
+  });
+  it("find_document returns a stored document with its math check", async () => {
+    await q(`select * from save_document($1,'k1','{}'::jsonb,'{"type":"invoice"}'::jsonb,false,'review',null)`, [D]);
+    const rows = await q("select * from find_document($1,'k1')", [D]);
+    expect(rows[0].math_ok).toBe(false);
+    expect(rows[0].route).toBe("review");
+  });
+  it("a successful retry fills in a lead whose first try failed", async () => {
+    const first = await q("select * from save_lead($1,'h@b.com','{}'::jsonb,null,'review')", [D]);
+    const retry = await q(`select * from save_lead($1,'h@b.com','{}'::jsonb,'{"label":"hot"}'::jsonb,'crm')`, [D]);
+    expect(retry[0].id).toBe(first[0].id);
+    expect(retry[0].duplicate).toBe(false);
+    expect((await q("select * from find_lead($1,'h@b.com')", [D]))[0].route).toBe("crm");
+  });
+});
+
 describe("runs and purge", () => {
   it("lists seed runs plus your own", async () => {
     await q("select log_run(null,'lead','ok','crm',900,0.0003,null)");

@@ -93,10 +93,13 @@ export function fence(tag: string, text: string): string {
   return `<${tag}>\n${cleaned}\n</${tag}>`;
 }
 
-/** Longest reply one call may produce; a full result is well under 1,000 tokens. */
-export const MAX_OUTPUT_TOKENS = 1500;
-/** Time limit for one AI call. */
-export const CALL_TIMEOUT_MS = 30_000;
+/**
+ * Longest reply one call may produce. Measured replies run 600 to 1,300 output tokens
+ * (median about 810 on the lead test set), so this leaves room for long inputs.
+ */
+export const MAX_OUTPUT_TOKENS = 3000;
+/** Time limit for one AI call. Two timed-out tries must still finish inside the API routes' 60 s limit. */
+export const CALL_TIMEOUT_MS = 20_000;
 
 /** One structured-output call: the reply must parse against the schema or it throws (and withRetry tries again). */
 export async function structuredCall<S extends z.ZodType>(opts: { model: LanguageModel; schema: S; system: string; prompt: string }) {

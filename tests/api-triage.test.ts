@@ -9,10 +9,10 @@ const okRun: TriageRun = {
   status: "ok", route: "review", reviewReasons: ["Numbers don't add up"], mathCheck: { ok: false, detail: "x" }, meta,
   result: { type: "invoice", confidence: 0.95, summary: "s", replyDraft: null, fields: { vendor: "V", amount: 575.7, currency: "USD", dueDate: "2026-12-18", invoiceNumber: "RC-3302", subtotal: 540, tax: 35.7, lineItemsTotal: 510 } },
 };
-function deps(over: { run?: (i: unknown) => Promise<TriageRun>; rate?: boolean } = {}) {
+function deps(over: { run?: (i: unknown) => Promise<TriageRun>; rate?: boolean; found?: unknown } = {}) {
   const calls: Record<string, unknown[][]> = {};
   const rec = (n: string, r: unknown) => async (...a: unknown[]) => ((calls[n] ??= []).push(a), r);
-  const db = { rateCheck: rec("rateCheck", over.rate ?? true), bumpUsage: rec("bumpUsage", 1), saveDocument: rec("saveDocument", { id: 3, duplicate: false }), addReview: rec("addReview", 1), logRun: rec("logRun", undefined) };
+  const db = { rateCheck: rec("rateCheck", over.rate ?? true), bumpUsage: rec("bumpUsage", 1), saveDocument: rec("saveDocument", { id: 3, duplicate: false }), findDocument: rec("findDocument", over.found ?? null), addReview: rec("addReview", 1), logRun: rec("logRun", undefined) };
   const seen: unknown[] = [];
   return { calls, seen, d: { db: () => db as never, session: async () => "s", run: over.run ?? (async (i: unknown) => (seen.push(i), okRun)) } };
 }
@@ -68,6 +68,26 @@ describe("POST /api/triage", () => {
     const res = await makeTriageHandler(d)(form(email, { bytes: six, name: "six.pdf" }));
     expect(res.status).toBe(400);
     expect((await res.json()).errors.join(" ")).toMatch(/at most 5 pages/);
+  });
+  it("returns the stored record for an email already in this session, without calling the AI", async () => {
+    const stored = { id: 3, result: okRun.result, route: "review", mathOk: false };
+    const { d, seen, calls } = deps({ found: stored });
+    const res = await makeTriageHandler(d)(form(email));
+    const body = await res.json();
+    expect(seen).toHaveLength(0);
+    expect(body.duplicate).toBe(true);
+    expect(body.route).toBe("review");
+    expect(body.result).toEqual(okRun.result);
+    expect(body.meta.costUsd).toBe(0);
+    expect(calls.rateCheck).toBeUndefined();
+  });
+  it("saves a failed run and puts it in the review queue", async () => {
+    const failed: TriageRun = { status: "failed", route: "review", reviewReasons: ["The AI step failed; a person should handle this email"], mathCheck: null, meta, error: "timeout", errorKind: "other" };
+    const { d, calls } = deps({ run: async () => failed });
+    await makeTriageHandler(d)(form(email));
+    expect(calls.saveDocument[0][3]).toBeNull();
+    expect(calls.saveDocument[0][5]).toBe("review");
+    expect(calls.addReview[0]).toEqual(["s", "triage", 3, failed.reviewReasons]);
   });
   it("requires a sender", async () => {
     const { d } = deps();

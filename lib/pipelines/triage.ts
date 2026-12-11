@@ -63,10 +63,13 @@ export function routeTriage(r: TriageResult, math: MathCheck | null): { route: "
   return { route: reasons.length ? "review" : "filed", reasons };
 }
 
-export function triageDedupeKey(input: TriageInput): string {
-  return createHash("sha256")
-    .update([input.from, input.subject, input.body, input.attachmentText ?? ""].join("\u0000"))
-    .digest("hex");
+/**
+ * Same sender, subject, body and attached file means the same email. The file is keyed by
+ * its bytes, so a repeat can be spotted before the PDF is opened.
+ */
+export function triageDedupeKey(input: Pick<TriageInput, "from" | "subject" | "body">, pdf?: Uint8Array): string {
+  const fileHash = pdf ? createHash("sha256").update(pdf).digest("hex") : "";
+  return createHash("sha256").update([input.from, input.subject, input.body, fileHash].join("\u0000")).digest("hex");
 }
 
 export function triageUserMessage(input: TriageInput): string {

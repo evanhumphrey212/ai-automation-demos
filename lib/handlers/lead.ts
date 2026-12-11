@@ -1,12 +1,12 @@
 import { leadInputSchema } from "@/lib/schemas/lead";
 import { leadDedupeKey, runLead, type LeadRun } from "@/lib/pipelines/lead";
-import { guard } from "@/lib/guard";
+import { callerIp, guard, ipKey } from "@/lib/guard";
 import type { Db } from "@/lib/db";
 
 export const MAX_LEAD_CHARS = 4000;
 
 type Deps = {
-  db: () => Pick<Db, "rateCheck" | "bumpUsage" | "saveLead" | "addReview" | "logRun">;
+  db: () => Pick<Db, "rateCheck" | "bumpUsage" | "saveLead" | "findLead" | "addReview" | "logRun">;
   run: (input: Parameters<typeof runLead>[0]) => Promise<LeadRun>;
   session: () => Promise<string>;
 };
@@ -31,18 +31,25 @@ export function makeLeadHandler(deps: Deps) {
 
     const sessionId = await deps.session();
     const db = deps.db();
-    const g = await guard(db, sessionId);
+    const key = leadDedupeKey(input);
+
+    // Seen before in this session: return the stored record without calling the AI.
+    const found = await db.findLead(sessionId, key);
+    if (found) {
+      return json({ status: "ok", route: found.route, reviewReasons: [], result: found.result, duplicate: true, meta: { ms: 0, inputTokens: 0, outputTokens: 0, costUsd: 0, attempts: 0, model: "none (already in the CRM)" } });
+    }
+
+    const ip = callerIp(req);
+    const g = await guard(db, sessionId, ip ? ipKey(ip) : null);
     if (!g.ok) return json({ status: "limited", reason: g.reason }, 429);
 
     const run = await deps.run(input);
     if (run.status === "failed" && run.errorKind === "quota") return json({ status: "limited", reason: "credit" }, 429);
 
-    let duplicate = false;
-    if (run.status === "ok") {
-      const saved = await db.saveLead(sessionId, leadDedupeKey(input), input, run.result, run.route);
-      duplicate = saved.duplicate;
-      if (run.route === "review" && !duplicate) await db.addReview(sessionId, "lead", saved.id, run.reviewReasons);
-    }
+    // A failed run is saved too, so the lead still reaches a person through the review queue.
+    const saved = await db.saveLead(sessionId, key, input, run.status === "ok" ? run.result : null, run.route);
+    const duplicate = saved.duplicate;
+    if (run.route === "review" && !duplicate) await db.addReview(sessionId, "lead", saved.id, run.reviewReasons);
     await db.logRun(sessionId, "lead", run.status, run.route, run.meta, run.error);
     return json({ status: run.status, route: run.route, reviewReasons: run.reviewReasons, result: run.result ?? null, duplicate, meta: run.meta, error: run.status === "failed" ? "The AI step failed. This lead would go to a person." : undefined });
   };

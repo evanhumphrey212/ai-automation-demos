@@ -1,7 +1,7 @@
 import { triageInputSchema, type TriageInput } from "@/lib/schemas/triage";
 import { runTriage, triageDedupeKey, type TriageRun } from "@/lib/pipelines/triage";
 import { readPdf, isPdf } from "@/lib/pdf";
-import { guard } from "@/lib/guard";
+import { callerIp, guard, ipKey } from "@/lib/guard";
 import type { Db } from "@/lib/db";
 
 export const MAX_PDF_BYTES = 2 * 1024 * 1024;
@@ -9,7 +9,7 @@ export const MAX_PDF_PAGES = 5;
 export const MIN_PDF_TEXT = 20;
 
 type Deps = {
-  db: () => Pick<Db, "rateCheck" | "bumpUsage" | "saveDocument" | "addReview" | "logRun">;
+  db: () => Pick<Db, "rateCheck" | "bumpUsage" | "saveDocument" | "findDocument" | "addReview" | "logRun">;
   run: (input: TriageInput) => Promise<TriageRun>;
   session: () => Promise<string>;
 };
@@ -40,10 +40,23 @@ export function makeTriageHandler(deps: Deps) {
       if (!isPdf(pdfBytes)) return invalid("The attachment must be a PDF.");
     }
 
-    // Limits come before the expensive work (opening the PDF, calling the AI).
     const sessionId = await deps.session();
     const db = deps.db();
-    const g = await guard(db, sessionId);
+
+    // Seen before in this session (same sender, subject, body and file): return the stored record.
+    const key = triageDedupeKey(fieldsOnly.data, pdfBytes ?? undefined);
+    const found = await db.findDocument(sessionId, key);
+    if (found) {
+      return json({
+        status: "ok", route: found.route, reviewReasons: [], result: found.result, duplicate: true,
+        mathCheck: found.mathOk === null ? null : { ok: found.mathOk, detail: found.mathOk ? "Totals match (checked on the first run)." : "The totals didn't add up (checked on the first run)." },
+        meta: { ms: 0, inputTokens: 0, outputTokens: 0, costUsd: 0, attempts: 0, model: "none (already filed)" },
+      });
+    }
+
+    // Limits come before the expensive work (opening the PDF, calling the AI).
+    const ip = callerIp(req);
+    const g = await guard(db, sessionId, ip ? ipKey(ip) : null);
     if (!g.ok) return json({ status: "limited", reason: g.reason }, 429);
 
     if (pdfBytes && file && typeof file !== "string") {
@@ -66,13 +79,12 @@ export function makeTriageHandler(deps: Deps) {
     const run = await deps.run(input);
     if (run.status === "failed" && run.errorKind === "quota") return json({ status: "limited", reason: "credit" }, 429);
 
-    let duplicate = false;
-    if (run.status === "ok") {
-      const stored = { from: input.from, subject: input.subject, body: input.body, attachmentName: input.attachmentName ?? null };
-      const saved = await db.saveDocument(sessionId, triageDedupeKey(input), stored, run.result, run.mathCheck?.ok ?? null, run.route, null);
-      duplicate = saved.duplicate;
-      if (run.route === "review" && !duplicate) await db.addReview(sessionId, "triage", saved.id, run.reviewReasons);
-    }
+    // A failed run is saved too, so the email still reaches a person through the review queue.
+    const stored = { from: input.from, subject: input.subject, body: input.body, attachmentName: input.attachmentName ?? null };
+    const ok = run.status === "ok";
+    const saved = await db.saveDocument(sessionId, key, stored, ok ? run.result : null, ok ? (run.mathCheck?.ok ?? null) : null, run.route, null);
+    const duplicate = saved.duplicate;
+    if (run.route === "review" && !duplicate) await db.addReview(sessionId, "triage", saved.id, run.reviewReasons);
     await db.logRun(sessionId, "triage", run.status, run.route, run.meta, run.error);
     return json({
       status: run.status, route: run.route, reviewReasons: run.reviewReasons, result: run.result ?? null, mathCheck: run.mathCheck,

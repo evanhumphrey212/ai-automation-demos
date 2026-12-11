@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { runLead, leadDedupeKey } from "@/lib/pipelines/lead";
-import { costUsd } from "@/lib/ai";
+import { costUsd, CALL_TIMEOUT_MS } from "@/lib/ai";
+import { readFileSync } from "node:fs";
 import { loadPrompt } from "@/lib/prompts";
 import { mockModel } from "./helpers/mock-model";
 import type { LeadInput, LeadResult } from "@/lib/schemas/lead";
@@ -169,7 +170,16 @@ describe("limits on each AI call", () => {
       },
     });
     await runLead(input, { model });
-    expect(seen[0].maxOutputTokens).toBe(1500);
+    expect(seen[0].maxOutputTokens).toBe(3000);
     expect(seen[0].abortSignal).toBeInstanceOf(AbortSignal);
+  });
+});
+
+describe("time budget", () => {
+  it("two timed-out tries plus the backoff finish at least 5 s before the API routes' limit", () => {
+    for (const route of ["app/api/lead/route.ts", "app/api/triage/route.ts"]) {
+      const max = Number(/maxDuration = (\d+)/.exec(readFileSync(route, "utf8"))![1]) * 1000;
+      expect(2 * CALL_TIMEOUT_MS + 500).toBeLessThanOrEqual(max - 5000);
+    }
   });
 });

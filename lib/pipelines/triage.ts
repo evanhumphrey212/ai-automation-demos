@@ -4,6 +4,7 @@ import {
   costUsd,
   defaultModel,
   errorMessage,
+  isQuotaError,
   fence,
   modelIdOf,
   structuredCall,
@@ -24,6 +25,8 @@ export type TriageRun = {
   reviewReasons: string[];
   meta: RunMeta;
   error?: string;
+  /** "quota" when AI Gateway credit or rate limit ran out (HTTP 402/429). */
+  errorKind?: "quota" | "other";
 };
 
 export const TRIAGE_RULES = { minConfidence: 0.7 } as const;
@@ -99,6 +102,7 @@ export async function runTriage(input: TriageInput, deps: { model?: LanguageMode
       reviewReasons: ["The AI step failed; a person should handle this email"],
       meta: { ms: Date.now() - started, inputTokens: 0, outputTokens: 0, costUsd: 0, attempts: e instanceof RetryError ? e.attempts : 1, model: modelId },
       error: errorMessage(e instanceof RetryError ? e.cause : e),
+      errorKind: isQuotaError(e instanceof RetryError ? e.cause : e) ? "quota" : "other",
     };
   }
 }

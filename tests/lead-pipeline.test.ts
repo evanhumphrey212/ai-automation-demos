@@ -123,3 +123,13 @@ describe("helpers", () => {
     expect(costUsd("anthropic/claude-haiku-5.5", 1_000_000, 1_000_000)).toBeCloseTo(0.6, 10);
   });
 });
+
+describe("quota errors", () => {
+  it("marks an out-of-credit failure as quota and does not retry", async () => {
+    const err = Object.assign(new Error("Insufficient funds"), { statusCode: 402 });
+    const r = await runLead(input, { model: mockModel([err, err]) });
+    expect(r.status).toBe("failed");
+    expect(r.errorKind).toBe("quota");
+    expect(r.meta.attempts).toBe(1);
+  });
+});

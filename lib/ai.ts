@@ -44,7 +44,9 @@ export async function withRetry<T>(
   { attempts = 2, baseMs = 500 }: { attempts?: number; baseMs?: number } = {},
 ): Promise<{ value: T; attempts: number }> {
   let last: unknown;
+  let tried = 0;
   for (let i = 1; i <= attempts; i++) {
+    tried = i;
     try {
       return { value: await fn(), attempts: i };
     } catch (e) {
@@ -53,7 +55,7 @@ export async function withRetry<T>(
       if (i < attempts) await new Promise((r) => setTimeout(r, baseMs * 2 ** (i - 1)));
     }
   }
-  throw new RetryError(errorMessage(last), attempts, last);
+  throw new RetryError(errorMessage(last), tried, last);
 }
 
 export function errorMessage(e: unknown): string {

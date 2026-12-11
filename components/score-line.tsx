@@ -10,7 +10,7 @@ export function ScoreLine({ demo }: { demo: "lead" | "triage" }) {
     if (!f) return <p className="text-[15px] text-muted-foreground">Not scored yet.</p>;
     return (
       <p className="text-[15px] text-muted-foreground">
-        Labeled {pct(f.scores.labelAcc)} of {f.scores.n} test leads correctly, about ${f.scores.avgCostUsd.toFixed(4)} each. Scored {day(f.ranAt)}.
+          Labeled {pct(f.scores.labelAcc)} of {f.scores.n} test leads correctly, about ${f.scores.avgCostUsd.toFixed(4)} each. Scored {day(f.ranAt)}.
       </p>
     );
   }

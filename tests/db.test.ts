@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import pg from "pg";
 import { startDb } from "./helpers/pg";
 
 const A = "11111111-1111-1111-1111-111111111111";
@@ -74,6 +75,24 @@ describe("usage and rate limits", () => {
     const results = [];
     for (let i = 0; i < 4; i++) results.push((await q("select rate_check($1,3,10) ok", [B]))[0].ok);
     expect(results).toEqual([true, true, true, false]);
+  });
+  it("rate_check holds the limit when many requests arrive at once", async () => {
+    const C = "33333333-3333-3333-3333-333333333333";
+    const clients = await Promise.all(
+      Array.from({ length: 20 }, async () => {
+        const c = new pg.Client({ host: "localhost", port: 54329, user: "postgres", password: "postgres", database: "postgres" });
+        await c.connect();
+        return c;
+      }),
+    );
+    try {
+      const oks = await Promise.all(
+        clients.map(async (c) => (await c.query("select rate_check($1,10,10) ok", [C])).rows[0].ok as boolean),
+      );
+      expect(oks.filter(Boolean).length).toBe(10);
+    } finally {
+      await Promise.all(clients.map((c) => c.end()));
+    }
   });
 });
 

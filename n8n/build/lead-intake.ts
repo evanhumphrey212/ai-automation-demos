@@ -95,7 +95,7 @@ return { json: { response: { status: 'ok', route: 'crm', reviewReasons: [], resu
 `;
 
 const failJs = `
-return { json: { response: { status: 'failed', route: 'review', reviewReasons: ['The AI step failed; a person should handle this lead'], duplicate: false, error: String($json.error?.message ?? $json.error ?? 'AI request failed').slice(0, 300), meta: { ms: Date.now() - $('Validate And Build Request').item.json.startedAt, inputTokens: 0, outputTokens: 0, costUsd: 0, attempts: 2, model: ${JSON.stringify(DEFAULT_MODEL_ID)} } } } };
+return { json: { response: { status: 'failed', route: 'review', reviewReasons: ['The AI step failed; a person should handle this lead'], duplicate: false, error: String($json.details?.message ?? $json.error?.message ?? $json.message ?? 'AI request failed').slice(0, 300), meta: { ms: Date.now() - $('Validate And Build Request').item.json.startedAt, inputTokens: 0, outputTokens: 0, costUsd: 0, attempts: 2, model: ${JSON.stringify(DEFAULT_MODEL_ID)} } } } };
 `;
 
 const rowCols = ["receivedAt", "runTag", "email", "name", "company", "label", "score", "confidence", "need", "budgetUsd", "timeline", "reviewReasons", "draftSubject", "draftBody", "message", "costUsd"];
@@ -181,7 +181,7 @@ const buildFailure = node({
 const parse = node({
   type: 'n8n-nodes-base.code', version: 2,
   config: { name: 'Parse And Route', parameters: { mode: 'runOnceForEachItem', language: 'javaScript', jsCode: ${JSON.stringify(parseJs)} } },
-  output: [{ response: { status: 'ok', route: 'crm' }, row: {}, draft: true }],
+  output: [{ response: { status: 'ok', route: 'crm', result: { followUpDraft: { subject: 's', body: 'b' } } }, row: { ${rowCols.map((c) => `${c}: ''`).join(', ')} }, draft: true }],
 });
 
 const needsReview = ifElse({
